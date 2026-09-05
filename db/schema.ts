@@ -1,0 +1,37 @@
+import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+
+export const leads = sqliteTable(
+  'leads',
+  {
+    id: text('id').primaryKey(),
+    createdAt: text('created_at').notNull(),
+    updatedAt: text('updated_at').notNull(),
+    status: text('status').notNull().default('new'),
+    name: text('name').notNull(),
+    age: integer('age').notNull(),
+    country: text('country').notNull(),
+    telegram: text('telegram').notNull(),
+    instagram: text('instagram'),
+    experience: text('experience').notNull(),
+    message: text('message'),
+    language: text('language').notNull(),
+    consentAt: text('consent_at').notNull(),
+    analyticsConsent: integer('analytics_consent', { mode: 'boolean' }).notNull().default(false),
+    ipHash: text('ip_hash'),
+    userAgent: text('user_agent'),
+    utmSource: text('utm_source'),
+    utmMedium: text('utm_medium'),
+    utmCampaign: text('utm_campaign'),
+    utmContent: text('utm_content'),
+    utmTerm: text('utm_term'),
+    fbclid: text('fbclid'),
+    landingVariant: text('landing_variant').notNull().default('foundation-v1'),
+    telegramNotified: integer('telegram_notified', { mode: 'boolean' }).notNull().default(false),
+    metaCapiSent: integer('meta_capi_sent', { mode: 'boolean' }).notNull().default(false),
+  },
+  (table) => [
+    index('idx_leads_created_at').on(table.createdAt),
+    index('idx_leads_status_created_at').on(table.status, table.createdAt),
+    index('idx_leads_ip_hash_created_at').on(table.ipHash, table.createdAt),
+  ],
+);
