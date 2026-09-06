@@ -24,7 +24,7 @@ async function notifyTelegram(lead: {
     ? `\n<b>Джерело:</b> ${escapeHtml(lead.utmSource || 'direct')} / ${escapeHtml(lead.utmCampaign || '—')}`
     : '';
   const text = [
-    '🟣 <b>Нова заявка Studio Models</b>',
+    '🟣 <b>Нова заявка Europe Agency</b>',
     '',
     `<b>Ім’я:</b> ${escapeHtml(lead.name)}`,
     `<b>Вік:</b> ${lead.age}`,

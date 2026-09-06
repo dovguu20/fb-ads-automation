@@ -1,15 +1,14 @@
 export const siteConfig = {
-  brand: 'Studio Models',
+  brand: 'Europe Agency',
   domain: 'models.voltquay.com',
   applicationReplyChannel: 'Telegram',
+  recruiterTelegram: 'Agency_EU',
   minimumAge: 18,
   launchVariant: 'foundation-v1',
   offerStatus: 'draft' as const,
   missingBeforePublicLaunch: [
-    'final brand name',
     'exact responsibilities and workload',
     'compensation model and payout schedule',
-    'recruiter Telegram destination',
     'privacy controller contact',
     'Meta Business, Page, ad account and dataset access',
   ],

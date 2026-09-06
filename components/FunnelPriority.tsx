@@ -1,0 +1,95 @@
+'use client';
+
+import { FormEvent, useMemo, useState } from 'react';
+
+type Props = { variant: 'f4-a' | 'f4-b' };
+type SubmitState = 'idle' | 'sending' | 'success' | 'error';
+
+const allowedGeo = new Set(['UA', 'MD', 'RO', 'PL', 'CZ', 'SK', 'HU', 'BG', 'LT', 'LV', 'EE', 'DE', 'AT', 'NL', 'BE', 'FR', 'ES', 'PT', 'IT', 'IE', 'DK', 'SE', 'FI', 'NO', 'IS', 'HR', 'SI', 'GR', 'CY', 'MT', 'LU', 'CH', 'GB']);
+
+export default function FunnelPriority({ variant }: Props) {
+  const [submitState, setSubmitState] = useState<SubmitState>('idle');
+  const isEditorial = variant === 'f4-a';
+  const tracking = useMemo(() => {
+    if (typeof window === 'undefined') return { country: 'PL' };
+    const params = new URLSearchParams(window.location.search);
+    const requestedGeo = (params.get('geo') || params.get('country') || 'PL').toUpperCase();
+    return {
+      country: allowedGeo.has(requestedGeo) ? requestedGeo : 'PL',
+      utmSource: params.get('utm_source'), utmMedium: params.get('utm_medium'),
+      utmCampaign: params.get('utm_campaign'), utmContent: params.get('utm_content'),
+      utmTerm: params.get('utm_term'), fbclid: params.get('fbclid'),
+    };
+  }, []);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSubmitState('sending');
+    const form = new FormData(event.currentTarget);
+    const age = Number(form.get('age'));
+    const payload = {
+      name: form.get('name'), age, country: tracking.country,
+      telegram: form.get('telegram'), instagram: '', experience: form.get('experience'),
+      message: 'Короткий лендинг F4', website: form.get('website'), language: 'ru',
+      adultConfirmed: Number.isInteger(age) && age >= 18,
+      privacyConsent: true, analyticsConsent: false, landingVariant: variant, ...tracking,
+    };
+    try {
+      const response = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const result = await response.json() as { ok?: boolean };
+      setSubmitState(response.ok && result.ok ? 'success' : 'error');
+    } catch { setSubmitState('error'); }
+  }
+
+  return (
+    <main className={`f4-page ${isEditorial ? 'f4-editorial' : 'f4-glass'}`}>
+      <div className="f4-glow glow-one" /><div className="f4-glow glow-two" />
+      <header className="f4-header">
+        <a className="f4-brand" href="#top"><span>EA</span><b>Europe Agency</b></a>
+        <a className="f4-header-cta" href="#apply">Оставить заявку</a>
+      </header>
+
+      <section className="f4-hero" id="top">
+        <p>СОЗДАНИЕ ФОТО И ВИДЕОКОНТЕНТА</p>
+        <h1>Создавай контент.<br /><em>Зарабатывай.</em></h1>
+        <p className="f4-lead">Работа на Онлике без сложного старта: один раз в месяц снимаешь контент по готовому плану. Достаточно обычного смартфона, опыт не нужен.</p>
+        <a className="f4-main-cta" href="#apply">Узнать подробности <b>↓</b></a>
+        <div className="f4-trust"><span><strong>6 лет</strong> опыта</span><i /><span><strong>200+</strong> моделей</span></div>
+      </section>
+
+      <section className="f4-pay">
+        <small>ВЫПЛАТЫ МОДЕЛЕЙ В МЕСЯЦ</small><strong>от $1 000<br />до $5 000</strong><p>Рекордный результат за месяц: <b>$25 600</b></p>
+      </section>
+
+      <section className="f4-info" aria-label="Главные условия">
+        <article><span>01</span><div><small>ЧТО НУЖНО ДЕЛАТЬ</small><h2>Контент один раз в месяц</h2><p>Получаешь понятный план, снимаешь фото и видео на смартфон, передаёшь материал менеджеру.</p></div></article>
+        <article><span>02</span><div><small>КАК НАЧАТЬ</small><h2>Обучаем с нуля</h2><p>Опыт и профессиональная камера не нужны. Команда объясняет процесс и остаётся на связи.</p></div></article>
+        <article><span>03</span><div><small>ОПЛАТА И ПОДДЕРЖКА</small><h2>Процент и аванс</h2><p>После двух недель доступен аванс. Также предоставляем психолога, диетолога, английский, фитнес-тренера и апартаменты для съёмок.</p></div></article>
+      </section>
+
+      <a className="f4-repeat-cta" href="#apply">Мне подходит <b>→</b></a>
+
+      <section className="f4-apply" id="apply">
+        {submitState === 'success' ? (
+          <div className="f4-success" role="status"><span>✓</span><small>ЗАЯВКА ПРИНЯТА</small><h2>Напиши нам<br />в Telegram</h2><p>Менеджер расскажет остальные детали лично.</p><a href="https://t.me/Agency_EU" target="_blank" rel="noreferrer">Открыть Telegram <b>↗</b></a></div>
+        ) : (
+          <>
+            <div className="f4-form-copy"><small>КОРОТКАЯ ЗАЯВКА</small><h2>Узнай все детали<br />в Telegram</h2><p>Заполни четыре поля. Менеджер лично ответит и объяснит условия сотрудничества.</p></div>
+            <form onSubmit={submit}>
+              <label><span>Имя</span><input name="name" minLength={2} maxLength={80} autoComplete="name" placeholder="Как к тебе обращаться?" required /></label>
+              <label><span>Возраст</span><input name="age" type="number" min="18" max="99" inputMode="numeric" placeholder="Твой возраст" required /></label>
+              <label><span>Опыт</span><select name="experience" defaultValue="" required><option value="" disabled>Выбери вариант</option><option value="none">Нет опыта</option><option value="beginner">Только начинаю</option><option value="creator">Уже создаю контент</option><option value="professional">Есть профессиональный опыт</option></select></label>
+              <label><span>Telegram</span><input name="telegram" minLength={5} maxLength={80} autoCapitalize="none" autoComplete="off" placeholder="Например, @anna" required /></label>
+              <label className="f4-honey" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+              <button type="submit" disabled={submitState === 'sending'}>{submitState === 'sending' ? 'Отправляем…' : 'Получить подробности'} <b>→</b></button>
+              <p className="f4-privacy">Нажимая кнопку, ты отправляешь данные Europe Agency для ответа на заявку. <a href="/privacy">Подробнее</a></p>
+              {submitState === 'error' && <p className="f4-error" role="alert">Проверь имя, возраст и Telegram username, например @anna.</p>}
+            </form>
+          </>
+        )}
+      </section>
+
+      <footer className="f4-footer"><span>Europe Agency · Europe</span><a href="/privacy">Конфиденциальность</a></footer>
+    </main>
+  );
+}

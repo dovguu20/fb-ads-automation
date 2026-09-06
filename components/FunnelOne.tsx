@@ -1,0 +1,180 @@
+'use client';
+
+import { FormEvent, useMemo, useState } from 'react';
+
+type Props = { variant: 'f1-a' | 'f1-b' };
+type SubmitState = 'idle' | 'sending' | 'success' | 'error';
+
+const allowedGeo = new Set(['UA', 'MD', 'RO', 'PL', 'CZ', 'SK', 'HU', 'BG', 'LT', 'LV', 'EE', 'DE', 'AT', 'NL', 'BE', 'FR', 'ES', 'PT', 'IT', 'IE', 'DK', 'SE', 'FI', 'NO', 'IS', 'HR', 'SI', 'GR', 'CY', 'MT', 'LU', 'CH', 'GB']);
+
+export default function FunnelOne({ variant }: Props) {
+  const [state, setState] = useState<SubmitState>('idle');
+  const isEditorial = variant === 'f1-a';
+  const tracking = useMemo(() => {
+    if (typeof window === 'undefined') return { country: 'PL' };
+    const params = new URLSearchParams(window.location.search);
+    const requestedGeo = (params.get('geo') || params.get('country') || 'PL').toUpperCase();
+    return {
+      country: allowedGeo.has(requestedGeo) ? requestedGeo : 'PL',
+      utmSource: params.get('utm_source'),
+      utmMedium: params.get('utm_medium'),
+      utmCampaign: params.get('utm_campaign'),
+      utmContent: params.get('utm_content'),
+      utmTerm: params.get('utm_term'),
+      fbclid: params.get('fbclid'),
+    };
+  }, []);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setState('sending');
+    const form = new FormData(event.currentTarget);
+    const age = Number(form.get('age'));
+    const payload = {
+      name: form.get('name'),
+      age,
+      country: tracking.country,
+      telegram: form.get('telegram'),
+      instagram: '',
+      experience: form.get('experience'),
+      message: '',
+      website: form.get('website'),
+      language: 'ru',
+      adultConfirmed: Number.isInteger(age) && age >= 18,
+      privacyConsent: true,
+      analyticsConsent: false,
+      landingVariant: variant,
+      ...tracking,
+    };
+
+    try {
+      const response = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json() as { ok?: boolean };
+      setState(response.ok && result.ok ? 'success' : 'error');
+    } catch {
+      setState('error');
+    }
+  }
+
+  return (
+    <main className={`f1-page ${isEditorial ? 'f1-editorial' : 'f1-glass'}`}>
+      <div className="f1-ambient ambient-a" />
+      <div className="f1-ambient ambient-b" />
+      <nav className="f1-nav">
+        <a className="f1-brand" href="#top"><span>EA</span><b>Europe Agency</b></a>
+        <a className="f1-nav-cta" href="#apply">Подать заявку</a>
+      </nav>
+
+      <section className="f1-hero" id="top">
+        <div className="f1-hero-copy">
+          <p className="f1-kicker">РАБОТА НА ОНЛИКЕ · EUROPE</p>
+          <h1>Создавай.<br />Развивайся.<br /><em>Зарабатывай.</em></h1>
+          <p className="f1-lead">Раз в месяц ты создаёшь фото и видео по готовому контент-плану для работы на Онлике. Достаточно обычного смартфона, а всему процессу мы обучаем с нуля.</p>
+          <a className="f1-main-cta" href="#apply"><span>Оставить заявку</span><b>↗</b></a>
+          <div className="f1-micro"><span>4 коротких вопроса</span><i /><span>ответ в Telegram</span></div>
+        </div>
+
+        <div className="f1-art" aria-hidden="true">
+          {isEditorial ? (
+            <>
+              <div className="editorial-ring ring-one" /><div className="editorial-ring ring-two" />
+              <div className="editorial-seal"><span>EA</span><small>EUROPE</small></div>
+              <i className="art-tag tag-one">creative</i><i className="art-tag tag-two">online</i><i className="art-tag tag-three">freedom</i>
+            </>
+          ) : (
+            <>
+              <div className="glass-sphere sphere-one" /><div className="glass-sphere sphere-two" />
+              <div className="glass-panel panel-back"><span>03</span><b>Telegram</b></div>
+              <div className="glass-panel panel-mid"><span>02</span><b>Знакомство</b></div>
+              <div className="glass-panel panel-front"><span>01</span><b>Твоя заявка</b><small>меньше минуты</small></div>
+            </>
+          )}
+        </div>
+      </section>
+
+      <section className="f1-proof" aria-label="Опыт Europe Agency">
+        <article><strong>6 лет</strong><span>работаем с моделями</span></article>
+        <article><strong>200+</strong><span>моделей по всему миру</span></article>
+        <article><strong>от $1 000 до $5 000</strong><span>выплаты моделей в месяц</span></article>
+        <article><strong>$25 600</strong><span>рекордный результат за месяц</span></article>
+      </section>
+
+      <section className="f1-fit">
+        <p className="f1-kicker">ЧТО НУЖНО ДЕЛАТЬ</p>
+        <div className="f1-fit-copy">
+          <h2>Одна плановая съёмка.<br />Контент на месяц.</h2>
+          <p>Раз в месяц команда готовит понятный контент-план. Ты снимаешь материал на смартфон и передаёшь его менеджеру. Все технические детали и примеры получишь до начала.</p>
+        </div>
+        <div className="f1-plan" aria-label="План работы">
+          <span>контент-план</span><i>→</i><span>съёмка</span><i>→</i><span>готово</span>
+        </div>
+      </section>
+
+      <section className="f1-benefits" aria-label="Преимущества">
+        <article><span>01</span><h2>Смартфона достаточно</h2><p>Для старта не нужна профессиональная камера или дорогая техника.</p></article>
+        <article><span>02</span><h2>Обучаем с нуля</h2><p>Опыт не обязателен. Покажем процесс и дадим понятные примеры.</p></article>
+        <article><span>03</span><h2>Процент и аванс</h2><p>Доход строится на процентной модели. После первых двух недель доступен аванс.</p></article>
+        <article><span>04</span><h2>Менеджер на связи</h2><p>Условия, задачи и следующие шаги обсудишь лично в Telegram.</p></article>
+      </section>
+
+      <section className="f1-support">
+        <div className="f1-support-copy">
+          <p className="f1-kicker">ПОДДЕРЖКА EUROPE AGENCY</p>
+          <h2>Команда помогает<br />не только с контентом</h2>
+          <p>У каждой модели есть доступ к специалистам, которые помогают чувствовать себя увереннее, развиваться и сохранять комфортный рабочий ритм.</p>
+        </div>
+        <div className="f1-support-grid">
+          <article><span>01</span><b>Личный психолог</b></article>
+          <article><span>02</span><b>Диетолог</b></article>
+          <article><span>03</span><b>Преподаватель английского</b></article>
+          <article><span>04</span><b>Фитнес-тренер</b></article>
+          <article className="f1-apartment"><span>+</span><div><b>Апартаменты для съёмок</b><p>При необходимости агентство оплачивает подходящее пространство для создания контента.</p></div></article>
+        </div>
+      </section>
+
+      <section className="f1-steps">
+        <p className="f1-kicker">КАК ВСЁ НАЧИНАЕТСЯ</p>
+        <div className="f1-step-list">
+          <article><b>01</b><div><h2>Оставляешь заявку</h2><p>Имя, возраст, опыт и Telegram. Никаких длинных анкет.</p></div></article>
+          <article><b>02</b><div><h2>Получаешь подробности</h2><p>Менеджер объясняет формат, контент-план, процентную модель и условия аванса.</p></div></article>
+          <article><b>03</b><div><h2>Принимаешь решение</h2><p>Сначала узнаёшь условия и задаёшь вопросы. Затем решаешь, подходит ли тебе сотрудничество.</p></div></article>
+        </div>
+      </section>
+
+      <section className="f1-apply" id="apply">
+        <div className="f1-form-heading">
+          <p className="f1-kicker">ПЕРВЫЙ ШАГ</p>
+          <h2>Расскажи немного<br />о себе</h2>
+          <p>Оставляй заявку, если тебе подходит съёмка контента раз в месяц и ты готова регулярно быть на связи с менеджером.</p>
+        </div>
+
+        <div className="f1-form-card">
+          {state === 'success' ? (
+            <div className="f1-success" role="status">
+              <span>✓</span><p>Заявка получена</p>
+              <h3>Теперь напиши нам<br />в Telegram</h3>
+              <a href="https://t.me/Agency_EU" rel="noreferrer" target="_blank">Открыть Telegram ↗</a>
+            </div>
+          ) : (
+            <form onSubmit={submit}>
+              <label><span>01 · Имя</span><input name="name" minLength={2} maxLength={80} placeholder="Как к тебе обращаться?" autoComplete="name" required /></label>
+              <label><span>02 · Возраст</span><input name="age" type="number" min="18" max="99" inputMode="numeric" placeholder="Твой возраст" required /></label>
+              <label><span>03 · Опыт</span><select name="experience" defaultValue="" required><option value="" disabled>Выбери вариант</option><option value="none">Нет опыта</option><option value="beginner">Только начинаю</option><option value="creator">Уже создаю контент</option><option value="professional">Есть профессиональный опыт</option></select></label>
+              <label><span>04 · Telegram</span><input name="telegram" minLength={5} maxLength={80} placeholder="Например, @anna" autoCapitalize="none" autoComplete="off" required /></label>
+              <label className="f1-honey" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+              <button className="f1-submit" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Отправляем…' : 'Отправить заявку'} <span>→</span></button>
+              <p className="f1-privacy-note">Нажимая кнопку, ты отправляешь данные Europe Agency для ответа на заявку. <a href="/privacy">Подробнее</a></p>
+              {state === 'error' && <p className="f1-error" role="alert">Проверь имя, возраст и Telegram username, например @anna.</p>}
+            </form>
+          )}
+        </div>
+      </section>
+
+      <footer className="f1-footer"><a className="f1-brand" href="#top"><span>EA</span><b>Europe Agency</b></a><a href="/privacy">Конфиденциальность</a></footer>
+    </main>
+  );
+}

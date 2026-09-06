@@ -5,25 +5,25 @@ import './globals.css';
 const manrope = Manrope({ variable: '--font-manrope', subsets: ['latin', 'cyrillic'] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://studio-models-foundation.equal-flint-3356.chatgpt.site'),
-  title: 'Studio Models — віддалена співпраця для креаторів',
-  description: 'SFW-контент, підтримка команди та віддалений формат для повнолітніх креаторів у Європі.',
+  metadataBase: new URL('https://models.voltquay.com'),
+  title: 'Europe Agency — работа на Онлике',
+  description: 'Онлайн-сотрудничество в сфере создания фото- и видеоконтента с обучением и поддержкой команды.',
   robots: { index: false, follow: false },
   openGraph: {
-    title: 'Studio Models — віддалена співпраця для креаторів',
-    description: 'SFW-контент, підтримка команди та віддалений формат для повнолітніх креаторів у Європі.',
+    title: 'Europe Agency — работа на Онлике',
+    description: 'Создание фото- и видеоконтента с обучением и поддержкой Europe Agency.',
     type: 'website',
   },
   twitter: {
     card: 'summary',
-    title: 'Studio Models — віддалена співпраця для креаторів',
-    description: 'Підготовча версія SFW-воронки для повнолітніх креаторів у Європі.',
+    title: 'Europe Agency — работа на Онлике',
+    description: 'Создание фото- и видеоконтента с обучением и поддержкой Europe Agency.',
   },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="uk">
+    <html lang="ru">
       <body className={manrope.variable}>{children}</body>
     </html>
   );

@@ -1,0 +1,170 @@
+'use client';
+
+import { FormEvent, useMemo, useState } from 'react';
+
+type Props = { variant: 'f3-a' | 'f3-b' };
+type SubmitState = 'idle' | 'sending' | 'success' | 'error';
+type Topic = 'work' | 'income' | 'experience' | 'support';
+
+const allowedGeo = new Set(['UA', 'MD', 'RO', 'PL', 'CZ', 'SK', 'HU', 'BG', 'LT', 'LV', 'EE', 'DE', 'AT', 'NL', 'BE', 'FR', 'ES', 'PT', 'IT', 'IE', 'DK', 'SE', 'FI', 'NO', 'IS', 'HR', 'SI', 'GR', 'CY', 'MT', 'LU', 'CH', 'GB']);
+
+const topicCopy: Record<Topic, { question: string; answer: React.ReactNode }> = {
+  work: {
+    question: 'Что именно нужно делать?',
+    answer: <>Ты создаёшь фото и видео по готовому контент-плану <strong>один раз в месяц</strong>. Достаточно обычного смартфона.</>,
+  },
+  income: {
+    question: 'Какая оплата?',
+    answer: <>Оплата процентная. Выплаты моделей составляют <strong>от $1 000 до $5 000 в месяц</strong>. Рекордный результат в агентстве: <strong>$25 600 за месяц</strong>. После двух недель доступен аванс.</>,
+  },
+  experience: {
+    question: 'А если у меня нет опыта?',
+    answer: <>Опыт не нужен. Мы обучаем с нуля, даём понятные примеры и сопровождаем после старта.</>,
+  },
+  support: {
+    question: 'Что даёт агентство?',
+    answer: <>Каждой модели доступны психолог, диетолог, преподаватель английского и фитнес-тренер. Для съёмок оплачиваем апартаменты.</>,
+  },
+};
+
+export default function FunnelPreview({ variant }: Props) {
+  const [step, setStep] = useState(0);
+  const [answeredTopics, setAnsweredTopics] = useState<Topic[]>([]);
+  const [submitState, setSubmitState] = useState<SubmitState>('idle');
+  const isEditorial = variant === 'f3-a';
+  const tracking = useMemo(() => {
+    if (typeof window === 'undefined') return { country: 'PL' };
+    const params = new URLSearchParams(window.location.search);
+    const requestedGeo = (params.get('geo') || params.get('country') || 'PL').toUpperCase();
+    return {
+      country: allowedGeo.has(requestedGeo) ? requestedGeo : 'PL',
+      utmSource: params.get('utm_source'), utmMedium: params.get('utm_medium'),
+      utmCampaign: params.get('utm_campaign'), utmContent: params.get('utm_content'),
+      utmTerm: params.get('utm_term'), fbclid: params.get('fbclid'),
+    };
+  }, []);
+
+  function chooseTopic(value: Topic) {
+    setAnsweredTopics((current) => current.includes(value) ? current : [...current, value]);
+    setStep(1);
+  }
+
+  const nextTopic = answeredTopics.length === 0
+    ? null
+    : ([answeredTopics[0] === 'work' ? 'income' : 'work', 'experience', 'support'] as Topic[])
+      .find((topic) => !answeredTopics.includes(topic));
+  const secondRoundTopics: Topic[] = answeredTopics.length === 1
+    ? [answeredTopics[0] === 'work' ? 'income' : 'work', 'experience']
+    : [];
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSubmitState('sending');
+    const form = new FormData(event.currentTarget);
+    const age = Number(form.get('age'));
+    const payload = {
+      name: form.get('name'), age, country: tracking.country,
+      telegram: form.get('telegram'), instagram: '',
+      experience: form.get('experience'),
+      message: `Диалог: открыты темы ${answeredTopics.join(', ')}`,
+      website: form.get('website'), language: 'ru',
+      adultConfirmed: Number.isInteger(age) && age >= 18,
+      privacyConsent: true, analyticsConsent: false,
+      landingVariant: variant, ...tracking,
+    };
+    try {
+      const response = await fetch('/api/leads', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+      });
+      const result = await response.json() as { ok?: boolean };
+      setSubmitState(response.ok && result.ok ? 'success' : 'error');
+    } catch { setSubmitState('error'); }
+  }
+
+  return (
+    <main className={`f3-page ${isEditorial ? 'f3-editorial' : 'f3-glass'}`}>
+      <div className="f3-orb f3-orb-one" /><div className="f3-orb f3-orb-two" />
+      <section className="f3-phone">
+        <header className="f3-topbar">
+          <span className="f3-back" aria-hidden="true">EA</span>
+          <div className="f3-person">
+            <span className="f3-avatar">EA<i /></span>
+            <div><b>Europe Agency</b><small>автоматический гид</small></div>
+          </div>
+          <span className="f3-more">•••</span>
+        </header>
+
+        {submitState === 'success' ? (
+          <div className="f3-success" role="status">
+            <span>✓</span><small>ЗАЯВКА ПРИНЯТА</small>
+            <h1>Теперь напиши<br />нам в Telegram</h1>
+            <p>Менеджер лично расскажет детали и ответит на вопросы.</p>
+            <a href="https://t.me/Agency_EU" target="_blank" rel="noreferrer">Открыть Telegram <b>↗</b></a>
+          </div>
+        ) : step < 3 ? (
+          <div className="f3-chat" aria-live="polite">
+            <div className="f3-date">СЕГОДНЯ</div>
+            <div className="f3-message f3-in">
+              Привет! Я коротко покажу, как устроена работа на Онлике с Europe Agency. Без длинной вакансии и лишних вопросов.
+              <time>сейчас</time>
+            </div>
+
+            {step === 0 && (
+              <div className="f3-actions f3-enter">
+                <p>Что рассказать сначала?</p>
+                <button type="button" onClick={() => chooseTopic('work')}><span>01</span>Что нужно делать?<b>→</b></button>
+                <button type="button" onClick={() => chooseTopic('income')}><span>02</span>Какая оплата?<b>→</b></button>
+              </div>
+            )}
+
+            {answeredTopics.map((topic) => (
+              <div className="f3-answer-pair f3-enter" key={topic}>
+                <div className="f3-message f3-out">{topicCopy[topic].question}<time>сейчас</time></div>
+                <div className="f3-message f3-in">{topicCopy[topic].answer}<time>сейчас</time></div>
+              </div>
+            ))}
+
+            {answeredTopics.length === 1 && (
+              <div className="f3-actions f3-enter">
+                <p>Что рассказать дальше?</p>
+                {secondRoundTopics.map((topic, index) => (
+                  <button type="button" key={topic} onClick={() => chooseTopic(topic)}>
+                    <span>0{index + 1}</span>{topicCopy[topic].question}<b>→</b>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {answeredTopics.length >= 2 && (
+              <div className="f3-decision f3-enter">
+                <button className="f3-primary" type="button" onClick={() => setStep(3)}>Мне подходит <b>→</b></button>
+                {nextTopic && (
+                  <button className="f3-secondary" type="button" onClick={() => chooseTopic(nextTopic)}>
+                    <small>ЕЩЁ ВОПРОС</small><span>{topicCopy[nextTopic].question}</span><b>＋</b>
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="f3-form-wrap f3-enter">
+            <button className="f3-form-back" type="button" onClick={() => setStep(1)}>← Вернуться в диалог</button>
+            <small>ПОСЛЕДНИЙ ШАГ</small>
+            <h1>Расскажи немного<br />о себе</h1>
+            <p>Четыре поля. Менеджер свяжется с тобой в Telegram.</p>
+            <form onSubmit={submit}>
+              <label><span>Имя</span><input name="name" minLength={2} maxLength={80} autoComplete="name" placeholder="Как к тебе обращаться?" required /></label>
+              <label><span>Возраст</span><input name="age" type="number" min="18" max="99" inputMode="numeric" placeholder="Твой возраст" required /></label>
+              <label><span>Опыт</span><select name="experience" defaultValue="" required><option value="" disabled>Выбери вариант</option><option value="none">Нет опыта</option><option value="beginner">Только начинаю</option><option value="creator">Уже создаю контент</option><option value="professional">Есть профессиональный опыт</option></select></label>
+              <label><span>Telegram</span><input name="telegram" minLength={5} maxLength={80} autoCapitalize="none" autoComplete="off" placeholder="Например, @anna" required /></label>
+              <label className="f3-honey" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+              <button className="f3-primary" type="submit" disabled={submitState === 'sending'}>{submitState === 'sending' ? 'Отправляем…' : 'Получить подробности'} <b>→</b></button>
+              <p className="f3-privacy">Нажимая кнопку, ты отправляешь данные Europe Agency для ответа на заявку. <a href="/privacy">Подробнее</a></p>
+              {submitState === 'error' && <p className="f3-error" role="alert">Проверь имя, возраст и Telegram username, например @anna.</p>}
+            </form>
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}
