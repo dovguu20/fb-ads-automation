@@ -74,7 +74,7 @@ export default function FunnelPreview({ variant }: Props) {
       message: `Диалог: открыты темы ${answeredTopics.join(', ')}`,
       website: form.get('website'), language: 'ru',
       adultConfirmed: Number.isInteger(age) && age >= 18,
-      privacyConsent: true, analyticsConsent: false,
+      privacyConsent: true, analyticsConsent: true,
       landingVariant: variant, ...tracking,
     };
     try {

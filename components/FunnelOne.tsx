@@ -47,7 +47,7 @@ export default function FunnelOne({ variant }: Props) {
       language: 'ru',
       adultConfirmed: Number.isInteger(age) && age >= 18,
       privacyConsent: true,
-      analyticsConsent: false,
+      analyticsConsent: true,
       landingVariant: variant,
       ...tracking,
     };

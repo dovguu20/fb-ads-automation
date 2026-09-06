@@ -70,6 +70,8 @@ async function sendMetaLead(input: {
   sourceUrl: string;
   ip: string | null;
   userAgent: string;
+  fbp: string | null;
+  fbc: string | null;
 }) {
   const config = runtimeEnv();
   if (!config.META_PIXEL_ID || !config.META_ACCESS_TOKEN || !config.META_API_VERSION) return false;
@@ -83,6 +85,7 @@ async function sendMetaLead(input: {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           access_token: config.META_ACCESS_TOKEN,
+          ...(config.META_TEST_EVENT_CODE ? { test_event_code: config.META_TEST_EVENT_CODE } : {}),
           data: [{
             event_name: 'Lead',
             event_time: Math.floor(Date.now() / 1000),
@@ -92,6 +95,8 @@ async function sendMetaLead(input: {
             user_data: {
               ...(input.ip ? { client_ip_address: input.ip } : {}),
               client_user_agent: input.userAgent,
+              ...(input.fbp ? { fbp: input.fbp } : {}),
+              ...(input.fbc ? { fbc: input.fbc } : {}),
             },
           }],
         }),
@@ -100,6 +105,18 @@ async function sendMetaLead(input: {
     return response.ok;
   } catch {
     return false;
+  }
+}
+
+function requestCookie(request: Request, name: string) {
+  const cookies = request.headers.get('cookie') || '';
+  const prefix = `${name}=`;
+  const value = cookies.split(';').map((item) => item.trim()).find((item) => item.startsWith(prefix));
+  if (!value) return null;
+  try {
+    return decodeURIComponent(value.slice(prefix.length)).slice(0, 240);
+  } catch {
+    return value.slice(prefix.length, prefix.length + 240);
   }
 }
 
@@ -140,6 +157,9 @@ export async function POST(request: Request) {
 
   const id = crypto.randomUUID();
   const userAgent = (request.headers.get('user-agent') || '').slice(0, 300);
+  const sourceUrl = (request.headers.get('referer') || new URL(request.url).origin).slice(0, 1000);
+  const fbp = requestCookie(request, '_fbp');
+  const fbc = requestCookie(request, '_fbc');
   await db.prepare(`INSERT INTO leads (
     id, created_at, updated_at, status, name, age, country, telegram, instagram,
     experience, message, language, consent_at, analytics_consent, ip_hash, user_agent,
@@ -160,7 +180,7 @@ export async function POST(request: Request) {
 
   const telegramNotified = await notifyTelegram({ id, ...lead });
   const metaCapiSent = lead.analyticsConsent
-    ? await sendMetaLead({ leadId: id, sourceUrl: new URL(request.url).origin, ip, userAgent })
+    ? await sendMetaLead({ leadId: id, sourceUrl, ip, userAgent, fbp, fbc })
     : false;
 
   await db.prepare(

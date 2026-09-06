@@ -89,7 +89,7 @@ export default function FunnelQuiz({ variant }: Props) {
       website: form.get('website'), language: 'ru',
       adultConfirmed: Number.isInteger(age) && age >= 18,
       privacyConsent: true,
-      analyticsConsent: false,
+      analyticsConsent: true,
       landingVariant: variant, ...tracking,
     };
     try {
