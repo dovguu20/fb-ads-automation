@@ -14,6 +14,8 @@ async function notifyTelegram(lead: {
   message: string | null;
   utmSource: string | null;
   utmCampaign: string | null;
+  utmContent: string | null;
+  landingVariant: string;
 }) {
   const config = runtimeEnv();
   const token = config.TELEGRAM_BOT_TOKEN;
@@ -28,6 +30,9 @@ async function notifyTelegram(lead: {
   const sourceLine = lead.utmSource || lead.utmCampaign
     ? `\n<b>Джерело:</b> ${escapeHtml(lead.utmSource || 'direct')} / ${escapeHtml(lead.utmCampaign || '—')}`
     : '';
+  const testLine = lead.utmContent || lead.landingVariant
+    ? `\n<b>Тест:</b> креатив ${escapeHtml(lead.utmContent || '—')} · воронка ${escapeHtml(lead.landingVariant)}`
+    : '';
   const text = [
     '🟣 <b>Нова заявка Europe Agency</b>',
     '',
@@ -35,7 +40,7 @@ async function notifyTelegram(lead: {
     `<b>Вік:</b> ${lead.age}`,
     `<b>Країна:</b> ${escapeHtml(lead.country)}`,
     `<b>Telegram:</b> @${escapeHtml(lead.telegram)}${instagramLine}`,
-    `<b>Досвід:</b> ${escapeHtml(lead.experience)}${messageLine}${sourceLine}`,
+    `<b>Досвід:</b> ${escapeHtml(lead.experience)}${messageLine}${sourceLine}${testLine}`,
     '',
     `<code>${lead.id}</code>`,
   ].join('\n');
