@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useMemo, useState } from 'react';
+import { trackMetaLead } from '@/lib/meta';
 
 type Props = { variant: 'f1-a' | 'f1-b' };
 type SubmitState = 'idle' | 'sending' | 'success' | 'error';
@@ -53,8 +54,10 @@ export default function FunnelOne({ variant }: Props) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      const result = await response.json() as { ok?: boolean };
-      setState(response.ok && result.ok ? 'success' : 'error');
+      const result = await response.json() as { ok?: boolean; leadId?: string };
+      const succeeded = response.ok && result.ok;
+      if (succeeded && result.leadId) trackMetaLead(result.leadId);
+      setState(succeeded ? 'success' : 'error');
     } catch {
       setState('error');
     }

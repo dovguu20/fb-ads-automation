@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { trackMetaLead } from '@/lib/meta';
 
 type Props = { variant: 'f2-a' | 'f2-b' };
 type QuizAnswers = { phone: string; experience: string; monthly: string; priority: string };
@@ -89,8 +90,10 @@ export default function FunnelQuiz({ variant }: Props) {
     };
     try {
       const response = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      const result = await response.json() as { ok?: boolean };
-      setSubmitState(response.ok && result.ok ? 'success' : 'error');
+      const result = await response.json() as { ok?: boolean; leadId?: string };
+      const succeeded = response.ok && result.ok;
+      if (succeeded && result.leadId) trackMetaLead(result.leadId);
+      setSubmitState(succeeded ? 'success' : 'error');
     } catch { setSubmitState('error'); }
   }
 
