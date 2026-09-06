@@ -15,8 +15,13 @@ async function notifyTelegram(lead: {
   utmSource: string | null;
   utmCampaign: string | null;
 }) {
-  const { TELEGRAM_BOT_TOKEN: token, TELEGRAM_CHAT_ID: chatId } = runtimeEnv();
-  if (!token || !chatId) return false;
+  const config = runtimeEnv();
+  const token = config.TELEGRAM_BOT_TOKEN;
+  const chatIds = (config.TELEGRAM_CHAT_IDS || config.TELEGRAM_CHAT_ID || '')
+    .split(',')
+    .map((value) => value.trim())
+    .filter(Boolean);
+  if (!token || chatIds.length === 0) return false;
 
   const instagramLine = lead.instagram ? `\n<b>Instagram:</b> @${escapeHtml(lead.instagram)}` : '';
   const messageLine = lead.message ? `\n<b>Коментар:</b> ${escapeHtml(lead.message)}` : '';
@@ -36,22 +41,25 @@ async function notifyTelegram(lead: {
   ].join('\n');
 
   try {
-    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text,
-        parse_mode: 'HTML',
-        disable_web_page_preview: true,
-        reply_markup: {
-          inline_keyboard: [[
-            { text: 'Написати кандидатці', url: `https://t.me/${lead.telegram}` },
-          ]],
-        },
-      }),
-    });
-    return response.ok;
+    const results = await Promise.all(chatIds.map(async (chatId) => {
+      const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text,
+          parse_mode: 'HTML',
+          disable_web_page_preview: true,
+          reply_markup: {
+            inline_keyboard: [[
+              { text: 'Написати кандидатці', url: `https://t.me/${lead.telegram}` },
+            ]],
+          },
+        }),
+      });
+      return response.ok;
+    }));
+    return results.every(Boolean);
   } catch {
     return false;
   }

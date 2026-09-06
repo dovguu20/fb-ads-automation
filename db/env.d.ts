@@ -5,6 +5,7 @@ declare namespace Cloudflare {
     LEAD_IP_SALT?: string;
     TELEGRAM_BOT_TOKEN?: string;
     TELEGRAM_CHAT_ID?: string;
+    TELEGRAM_CHAT_IDS?: string;
     META_PIXEL_ID?: string;
     META_ACCESS_TOKEN?: string;
     META_API_VERSION?: string;
