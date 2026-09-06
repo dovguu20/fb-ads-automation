@@ -11,6 +11,12 @@
 }
 
 * { box-sizing: border-box; }
+
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: #ff5f7d !important;
+  box-shadow: 0 0 0 3px rgba(255, 95, 125, 0.16) !important;
+}
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-manrope), Arial, sans-serif; }
 a { color: inherit; text-decoration: none; }

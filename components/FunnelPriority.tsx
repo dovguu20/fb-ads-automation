@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useMemo, useState } from 'react';
+import { focusLeadFormError, getLeadFormError, type LeadFormError } from '@/lib/form-error';
 import { trackMetaLead } from '@/lib/meta';
 
 type Props = { variant: 'f4-a' | 'f4-b' };
@@ -10,6 +11,7 @@ const allowedGeo = new Set(['UA', 'MD', 'RO', 'PL', 'CZ', 'SK', 'HU', 'BG', 'LT'
 
 export default function FunnelPriority({ variant }: Props) {
   const [submitState, setSubmitState] = useState<SubmitState>('idle');
+  const [formError, setFormError] = useState<LeadFormError | null>(null);
   const isEditorial = variant === 'f4-a';
   const tracking = useMemo(() => {
     if (typeof window === 'undefined') return { country: 'PL' };
@@ -25,6 +27,8 @@ export default function FunnelPriority({ variant }: Props) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const formElement = event.currentTarget;
+    setFormError(null);
     setSubmitState('sending');
     const form = new FormData(event.currentTarget);
     const age = Number(form.get('age'));
@@ -37,11 +41,16 @@ export default function FunnelPriority({ variant }: Props) {
     };
     try {
       const response = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      const result = await response.json() as { ok?: boolean; leadId?: string };
+      const result = await response.json() as { ok?: boolean; leadId?: string; error?: string };
       const succeeded = response.ok && result.ok;
       if (succeeded && result.leadId) trackMetaLead(result.leadId);
+      if (!succeeded) {
+        const nextError = getLeadFormError(result.error);
+        setFormError(nextError);
+        requestAnimationFrame(() => focusLeadFormError(formElement, nextError));
+      }
       setSubmitState(succeeded ? 'success' : 'error');
-    } catch { setSubmitState('error'); }
+    } catch { setFormError(getLeadFormError()); setSubmitState('error'); }
   }
 
   return (
@@ -78,15 +87,15 @@ export default function FunnelPriority({ variant }: Props) {
         ) : (
           <>
             <div className="f4-form-copy"><small>КОРОТКАЯ ЗАЯВКА</small><h2>Узнай все детали<br />в Telegram</h2><p>Заполни четыре поля. Менеджер лично ответит и объяснит условия сотрудничества.</p></div>
-            <form onSubmit={submit}>
-              <label><span>Имя</span><input name="name" minLength={2} maxLength={80} autoComplete="name" placeholder="Как к тебе обращаться?" required /></label>
-              <label><span>Возраст</span><input name="age" type="number" min="18" max="99" inputMode="numeric" placeholder="Твой возраст" required /></label>
-              <label><span>Опыт</span><select name="experience" defaultValue="" required><option value="" disabled>Выбери вариант</option><option value="none">Нет опыта</option><option value="beginner">Только начинаю</option><option value="creator">Уже создаю контент</option><option value="professional">Есть профессиональный опыт</option></select></label>
-              <label><span>Telegram</span><input name="telegram" minLength={5} maxLength={80} autoCapitalize="none" autoComplete="off" placeholder="Например, @anna" required /></label>
+            <form onSubmit={submit} onChange={() => { if (formError) { setFormError(null); setSubmitState('idle'); } }}>
+              <label><span>Имя</span><input name="name" minLength={2} maxLength={80} autoComplete="name" placeholder="Как к тебе обращаться?" aria-invalid={formError?.field === 'name'} required /></label>
+              <label><span>Возраст</span><input name="age" type="number" min="18" max="99" inputMode="numeric" placeholder="Твой возраст" aria-invalid={formError?.field === 'age'} required /></label>
+              <label><span>Опыт</span><select name="experience" defaultValue="" aria-invalid={formError?.field === 'experience'} required><option value="" disabled>Выбери вариант</option><option value="none">Нет опыта</option><option value="beginner">Только начинаю</option><option value="creator">Уже создаю контент</option><option value="professional">Есть профессиональный опыт</option></select></label>
+              <label><span>Telegram</span><input name="telegram" minLength={5} maxLength={80} autoCapitalize="none" autoComplete="off" placeholder="Например, @anna" aria-invalid={formError?.field === 'telegram'} required /></label>
               <label className="f4-honey" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
               <button type="submit" disabled={submitState === 'sending'}>{submitState === 'sending' ? 'Отправляем…' : 'Получить подробности'} <b>→</b></button>
               <p className="f4-privacy">Нажимая кнопку, ты отправляешь данные Europe Agency для ответа на заявку. <a href="/privacy">Подробнее</a></p>
-              {submitState === 'error' && <p className="f4-error" role="alert">Проверь имя, возраст и Telegram username, например @anna.</p>}
+              {submitState === 'error' && formError && <p className="f4-error" role="alert">{formError.message}</p>}
             </form>
           </>
         )}

@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useMemo, useState } from 'react';
+import { focusLeadFormError, getLeadFormError, type LeadFormError } from '@/lib/form-error';
 import { trackMetaLead } from '@/lib/meta';
 
 type Props = { variant: 'f1-a' | 'f1-b' };
@@ -10,6 +11,7 @@ const allowedGeo = new Set(['UA', 'MD', 'RO', 'PL', 'CZ', 'SK', 'HU', 'BG', 'LT'
 
 export default function FunnelOne({ variant }: Props) {
   const [state, setState] = useState<SubmitState>('idle');
+  const [formError, setFormError] = useState<LeadFormError | null>(null);
   const isEditorial = variant === 'f1-a';
   const tracking = useMemo(() => {
     if (typeof window === 'undefined') return { country: 'PL' };
@@ -28,6 +30,8 @@ export default function FunnelOne({ variant }: Props) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const formElement = event.currentTarget;
+    setFormError(null);
     setState('sending');
     const form = new FormData(event.currentTarget);
     const age = Number(form.get('age'));
@@ -54,11 +58,17 @@ export default function FunnelOne({ variant }: Props) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      const result = await response.json() as { ok?: boolean; leadId?: string };
+      const result = await response.json() as { ok?: boolean; leadId?: string; error?: string };
       const succeeded = response.ok && result.ok;
       if (succeeded && result.leadId) trackMetaLead(result.leadId);
+      if (!succeeded) {
+        const nextError = getLeadFormError(result.error);
+        setFormError(nextError);
+        requestAnimationFrame(() => focusLeadFormError(formElement, nextError));
+      }
       setState(succeeded ? 'success' : 'error');
     } catch {
+      setFormError(getLeadFormError());
       setState('error');
     }
   }
@@ -163,15 +173,15 @@ export default function FunnelOne({ variant }: Props) {
               <a href="https://t.me/Agency_EU" rel="noreferrer" target="_blank">Открыть Telegram ↗</a>
             </div>
           ) : (
-            <form onSubmit={submit}>
-              <label><span>01 · Имя</span><input name="name" minLength={2} maxLength={80} placeholder="Как к тебе обращаться?" autoComplete="name" required /></label>
-              <label><span>02 · Возраст</span><input name="age" type="number" min="18" max="99" inputMode="numeric" placeholder="Твой возраст" required /></label>
-              <label><span>03 · Опыт</span><select name="experience" defaultValue="" required><option value="" disabled>Выбери вариант</option><option value="none">Нет опыта</option><option value="beginner">Только начинаю</option><option value="creator">Уже создаю контент</option><option value="professional">Есть профессиональный опыт</option></select></label>
-              <label><span>04 · Telegram</span><input name="telegram" minLength={5} maxLength={80} placeholder="Например, @anna" autoCapitalize="none" autoComplete="off" required /></label>
+            <form onSubmit={submit} onChange={() => { if (formError) { setFormError(null); setState('idle'); } }}>
+              <label><span>01 · Имя</span><input name="name" minLength={2} maxLength={80} placeholder="Как к тебе обращаться?" autoComplete="name" aria-invalid={formError?.field === 'name'} required /></label>
+              <label><span>02 · Возраст</span><input name="age" type="number" min="18" max="99" inputMode="numeric" placeholder="Твой возраст" aria-invalid={formError?.field === 'age'} required /></label>
+              <label><span>03 · Опыт</span><select name="experience" defaultValue="" aria-invalid={formError?.field === 'experience'} required><option value="" disabled>Выбери вариант</option><option value="none">Нет опыта</option><option value="beginner">Только начинаю</option><option value="creator">Уже создаю контент</option><option value="professional">Есть профессиональный опыт</option></select></label>
+              <label><span>04 · Telegram</span><input name="telegram" minLength={5} maxLength={80} placeholder="Например, @anna" autoCapitalize="none" autoComplete="off" aria-invalid={formError?.field === 'telegram'} required /></label>
               <label className="f1-honey" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
               <button className="f1-submit" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Отправляем…' : 'Отправить заявку'} <span>→</span></button>
               <p className="f1-privacy-note">Нажимая кнопку, ты отправляешь данные Europe Agency для ответа на заявку. <a href="/privacy">Подробнее</a></p>
-              {state === 'error' && <p className="f1-error" role="alert">Проверь имя, возраст и Telegram username, например @anna.</p>}
+              {state === 'error' && formError && <p className="f1-error" role="alert">{formError.message}</p>}
             </form>
           )}
         </div>

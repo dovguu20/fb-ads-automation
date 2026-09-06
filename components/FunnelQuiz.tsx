@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { focusLeadFormError, getLeadFormError, type LeadFormError } from '@/lib/form-error';
 import { trackMetaLead } from '@/lib/meta';
 
 type Props = { variant: 'f2-a' | 'f2-b' };
@@ -38,6 +39,7 @@ export default function FunnelQuiz({ variant }: Props) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswers>(emptyAnswers);
   const [submitState, setSubmitState] = useState<SubmitState>('idle');
+  const [formError, setFormError] = useState<LeadFormError | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const isEditorial = variant === 'f2-a';
   const tracking = useMemo(() => {
@@ -70,6 +72,8 @@ export default function FunnelQuiz({ variant }: Props) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const formElement = event.currentTarget;
+    setFormError(null);
     setSubmitState('sending');
     const form = new FormData(event.currentTarget);
     const age = Number(form.get('age'));
@@ -90,11 +94,16 @@ export default function FunnelQuiz({ variant }: Props) {
     };
     try {
       const response = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      const result = await response.json() as { ok?: boolean; leadId?: string };
+      const result = await response.json() as { ok?: boolean; leadId?: string; error?: string };
       const succeeded = response.ok && result.ok;
       if (succeeded && result.leadId) trackMetaLead(result.leadId);
+      if (!succeeded) {
+        const nextError = getLeadFormError(result.error);
+        setFormError(nextError);
+        requestAnimationFrame(() => focusLeadFormError(formElement, nextError));
+      }
       setSubmitState(succeeded ? 'success' : 'error');
-    } catch { setSubmitState('error'); }
+    } catch { setFormError(getLeadFormError()); setSubmitState('error'); }
   }
 
   const optionList = (key: keyof QuizAnswers, values: readonly (readonly [string, string])[]) => (
@@ -170,14 +179,14 @@ export default function FunnelQuiz({ variant }: Props) {
                   : 'Похоже, формат может тебе подойти'}</h2>
                 {!tracking.classicResult && hasFitConcern && <p className="f2-hint">Расскажем об условиях и вместе разберёмся, подходит ли тебе такой формат.</p>}
                 <div className="f2-result"><span>от $1 000 до $5 000 в месяц</span><small>выплаты моделей · рекорд $25 600 за месяц</small></div>
-                <form onSubmit={submit}>
-                  <label><span>Имя</span><input name="name" minLength={2} maxLength={80} autoComplete="name" placeholder="Как к тебе обращаться?" required /></label>
-                  <label><span>Возраст</span><input name="age" type="number" inputMode="numeric" min="18" max="99" placeholder="Твой возраст" required /></label>
-                  <label className="f2-wide"><span>Telegram</span><input name="telegram" minLength={5} maxLength={80} autoCapitalize="none" autoComplete="off" placeholder="Например, @anna" required /></label>
+                <form onSubmit={submit} onChange={() => { if (formError) { setFormError(null); setSubmitState('idle'); } }}>
+                  <label><span>Имя</span><input name="name" minLength={2} maxLength={80} autoComplete="name" placeholder="Как к тебе обращаться?" aria-invalid={formError?.field === 'name'} required /></label>
+                  <label><span>Возраст</span><input name="age" type="number" inputMode="numeric" min="18" max="99" placeholder="Твой возраст" aria-invalid={formError?.field === 'age'} required /></label>
+                  <label className="f2-wide"><span>Telegram</span><input name="telegram" minLength={5} maxLength={80} autoCapitalize="none" autoComplete="off" placeholder="Например, @anna" aria-invalid={formError?.field === 'telegram'} required /></label>
                   <label className="f2-honey" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
                   <button className="f2-submit" disabled={submitState === 'sending'} type="submit">{submitState === 'sending' ? 'Отправляем…' : 'Получить подробности'} <b>→</b></button>
                   <p className="f2-privacy-note">Нажимая кнопку, ты отправляешь данные Europe Agency для ответа на заявку. <a href="/privacy">Подробнее</a></p>
-                  {submitState === 'error' && <p className="f2-error" role="alert">Проверь имя, возраст и Telegram username, например @anna.</p>}
+                  {submitState === 'error' && formError && <p className="f2-error" role="alert">{formError.message}</p>}
                 </form>
               </>
             )}
