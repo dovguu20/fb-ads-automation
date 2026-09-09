@@ -2,9 +2,11 @@
 
 import Script from 'next/script';
 
-const META_PIXEL_ID = '1333110291994274';
+const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() || '';
 
 export default function MetaPixel() {
+  if (!/^\d+$/.test(META_PIXEL_ID)) return null;
+
   return (
     <Script id="meta-pixel" strategy="afterInteractive">
       {`
@@ -13,7 +15,7 @@ export default function MetaPixel() {
         n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
         t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
         (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '${META_PIXEL_ID}');
+        fbq('init', ${JSON.stringify(META_PIXEL_ID)});
         fbq('track', 'PageView');
       `}
     </Script>
