@@ -107,8 +107,21 @@ async function sendMetaLead(input: {
         }),
       },
     );
-    return response.ok;
-  } catch {
+    if (response.ok) return true;
+    const error = await response.json().catch(() => null) as {
+      error?: { code?: number; type?: string; message?: string };
+    } | null;
+    console.error('meta_capi_delivery_failed', {
+      status: response.status,
+      code: error?.error?.code || null,
+      type: error?.error?.type || null,
+      message: (error?.error?.message || 'unknown_error').slice(0, 240),
+    });
+    return false;
+  } catch (error) {
+    console.error('meta_capi_request_failed', {
+      message: error instanceof Error ? error.message.slice(0, 240) : 'unknown_error',
+    });
     return false;
   }
 }
