@@ -10,6 +10,7 @@ import {
 } from "./errors.js";
 import type { MetaApiResponse } from "./types/common.js";
 import { collectAllPages } from "./paginator.js";
+import { assertEuropeAgencyRequest } from "./europe-agency-guard.js";
 
 const DEFAULT_API_VERSION = "v25.0";
 const DEFAULT_BASE_URL = "https://graph.facebook.com";
@@ -178,6 +179,7 @@ export class MetaApiClient {
     skipTokenParam = false,
     scope?: RequestScope,
   ): Promise<T> {
+    assertEuropeAgencyRequest(method, path, options?.body);
     const token = getAccessToken();
     const tokenHash = hashToken(token);
     const accountId = scope?.accountId ?? extractAccountId(path);
