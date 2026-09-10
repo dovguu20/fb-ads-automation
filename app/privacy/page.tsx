@@ -33,7 +33,11 @@ export default function PrivacyPage() {
         <h2>Права кандидатки</h2>
         <p>Кандидатка может попросить показать, исправить или удалить свою заявку. Ответственный контакт: <a href="https://t.me/Agency_EU" target="_blank" rel="noreferrer">@Agency_EU</a>.</p>
 
-        <p><Link className="navCta" href="/f/f4-b">Вернуться на сайт</Link></p>
+        <nav className="legalNav" aria-label="Юридическая информация">
+          <Link href="/terms">Условия использования</Link>
+          <Link href="/data-deletion">Удаление данных</Link>
+          <Link href="/f/f4-b">Вернуться на сайт</Link>
+        </nav>
       </article>
     </main>
   );

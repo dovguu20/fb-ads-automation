@@ -116,6 +116,11 @@ footer { border-top: 1px solid var(--line); background: #fff; }
 .privacyPage h1 { font-size: clamp(42px, 6vw, 72px); }
 .privacyPage h2 { margin-top: 44px; font-size: 24px; }
 .privacyPage p, .privacyPage li { color: var(--muted); line-height: 1.75; }
+.privacyPage a { text-decoration: underline; text-underline-offset: 3px; }
+.privacyPage strong { color: var(--ink); }
+.privacyPage .legalUpdated { margin-top: -10px; font-size: 13px; }
+.legalNav { margin-top: 54px; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; border-top: 1px solid var(--line); }
+.legalNav a { color: var(--ink); font-size: 13px; font-weight: 750; }
 .privacyPage .draftNotice { padding: 18px; border-left: 4px solid var(--violet); background: #efecff; color: #514b5c; }
 @media (max-width: 820px) {
   .hero { grid-template-columns: 1fr; gap: 44px; padding-block: 48px 72px; }
