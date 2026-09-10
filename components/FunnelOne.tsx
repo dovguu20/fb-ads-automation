@@ -2,6 +2,7 @@
 
 import { FormEvent, useMemo, useState } from 'react';
 import { focusLeadFormError, getLeadFormError, type LeadFormError } from '@/lib/form-error';
+import { hasAnalyticsConsent } from '@/lib/analytics-consent';
 import { trackMetaLead } from '@/lib/meta';
 
 type Props = { variant: 'f1-a' | 'f1-b' };
@@ -47,7 +48,7 @@ export default function FunnelOne({ variant }: Props) {
       language: 'ru',
       adultConfirmed: Number.isInteger(age) && age >= 18,
       privacyConsent: true,
-      analyticsConsent: true,
+      analyticsConsent: hasAnalyticsConsent(),
       landingVariant: variant,
       ...tracking,
     };

@@ -2,6 +2,7 @@
 
 import { FormEvent, useMemo, useState } from 'react';
 import { focusLeadFormError, getLeadFormError, type LeadFormError } from '@/lib/form-error';
+import { hasAnalyticsConsent } from '@/lib/analytics-consent';
 import { trackMetaLead } from '@/lib/meta';
 
 type Props = { variant: 'f4-a' | 'f4-b' };
@@ -37,7 +38,7 @@ export default function FunnelPriority({ variant }: Props) {
       telegram: form.get('telegram'), instagram: '', experience: form.get('experience'),
       message: 'Короткий лендинг F4', website: form.get('website'), language: 'ru',
       adultConfirmed: Number.isInteger(age) && age >= 18,
-      privacyConsent: true, analyticsConsent: true, landingVariant: variant, ...tracking,
+      privacyConsent: true, analyticsConsent: hasAnalyticsConsent(), landingVariant: variant, ...tracking,
     };
     try {
       const response = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });

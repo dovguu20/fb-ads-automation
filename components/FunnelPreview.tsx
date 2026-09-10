@@ -2,6 +2,7 @@
 
 import { FormEvent, useMemo, useState } from 'react';
 import { focusLeadFormError, getLeadFormError, type LeadFormError } from '@/lib/form-error';
+import { hasAnalyticsConsent } from '@/lib/analytics-consent';
 import { trackMetaLead } from '@/lib/meta';
 
 type Props = { variant: 'f3-a' | 'f3-b' };
@@ -74,7 +75,7 @@ export default function FunnelPreview({ variant }: Props) {
       message: `Диалог: открыты темы ${answeredTopics.join(', ')}`,
       website: form.get('website'), language: 'ru',
       adultConfirmed: Number.isInteger(age) && age >= 18,
-      privacyConsent: true, analyticsConsent: true,
+      privacyConsent: true, analyticsConsent: hasAnalyticsConsent(),
       landingVariant: variant, ...tracking,
     };
     try {

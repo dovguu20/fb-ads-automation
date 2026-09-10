@@ -56,9 +56,10 @@ function cleanTracking(value: unknown) {
 
 export function normalizeTelegram(value: unknown) {
   return clean(value, 80)
-    .replace(/^https?:\/\/(?:www\.)?t\.me\//i, '')
+    .replace(/^(?:https?:\/\/)?(?:www\.)?t\.me\//i, '')
     .replace(/^@/, '')
-    .replace(/\?.*$/, '');
+    .replace(/[/?#].*$/, '')
+    .toLowerCase();
 }
 
 export function validateLead(input: LeadInput): { ok: true; data: ValidLead } | { ok: false; error: string } {

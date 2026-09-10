@@ -11,9 +11,14 @@ const errors: Record<string, LeadFormError> = {
   adult_confirmation_required: { field: 'age', message: 'Возраст: заявки принимаются только от 18 лет.' },
   invalid_experience: { field: 'experience', message: 'Опыт: выбери один из предложенных вариантов.' },
   invalid_telegram: { field: 'telegram', message: 'Telegram: введи username, например @anna. Не номер телефона.' },
+  invalid_instagram: { message: 'Instagram указан неверно. Удали ссылку и оставь только username.' },
+  privacy_consent_required: { message: 'Чтобы отправить заявку, подтверди обработку данных.' },
   unsupported_country: { message: 'Эта страна пока не поддерживается. Открой ссылку из объявления ещё раз.' },
   rate_limited: { message: 'Слишком много попыток. Подожди 10 минут и попробуй ещё раз.' },
   spam_detected: { message: 'Не удалось отправить заявку. Обнови страницу и попробуй ещё раз.' },
+  invalid_json: { message: 'Не удалось прочитать заявку. Обнови страницу и попробуй ещё раз.' },
+  payload_too_large: { message: 'Заявка слишком большая. Сократи текст и попробуй ещё раз.' },
+  service_unavailable: { message: 'Сервис временно недоступен. Попробуй отправить заявку через несколько минут.' },
 };
 
 export function getLeadFormError(code?: string): LeadFormError {

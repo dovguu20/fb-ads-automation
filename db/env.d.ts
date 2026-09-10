@@ -10,5 +10,8 @@ declare namespace Cloudflare {
     META_ACCESS_TOKEN?: string;
     META_API_VERSION?: string;
     META_TEST_EVENT_CODE?: string;
+    DELIVERY_API_KEY?: string;
+    GOOGLE_SHEETS_WEBHOOK_URL?: string;
+    GOOGLE_SHEETS_WEBHOOK_SECRET?: string;
   }
 }

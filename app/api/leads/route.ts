@@ -1,130 +1,9 @@
-import { database, escapeHtml, hashIp, json, runtimeEnv } from '@/lib/server';
+import { waitUntil } from 'cloudflare:workers';
+import { processDeliveryTasks } from '@/lib/delivery';
 import { validateLead } from '@/lib/lead';
+import { database, hashIp, json, runtimeEnv } from '@/lib/server';
 
 const TEN_MINUTES = 10 * 60 * 1000;
-
-async function notifyTelegram(lead: {
-  id: string;
-  name: string;
-  age: number;
-  country: string;
-  telegram: string;
-  instagram: string | null;
-  experience: string;
-  message: string | null;
-  utmSource: string | null;
-  utmCampaign: string | null;
-  utmContent: string | null;
-  landingVariant: string;
-}) {
-  const config = runtimeEnv();
-  const token = config.TELEGRAM_BOT_TOKEN;
-  const chatIds = (config.TELEGRAM_CHAT_IDS || config.TELEGRAM_CHAT_ID || '')
-    .split(',')
-    .map((value) => value.trim())
-    .filter(Boolean);
-  if (!token || chatIds.length === 0) return false;
-
-  const instagramLine = lead.instagram ? `\n<b>Instagram:</b> @${escapeHtml(lead.instagram)}` : '';
-  const messageLine = lead.message ? `\n<b>Коментар:</b> ${escapeHtml(lead.message)}` : '';
-  const sourceLine = lead.utmSource || lead.utmCampaign
-    ? `\n<b>Джерело:</b> ${escapeHtml(lead.utmSource || 'direct')} / ${escapeHtml(lead.utmCampaign || '—')}`
-    : '';
-  const testLine = lead.utmContent || lead.landingVariant
-    ? `\n<b>Тест:</b> креатив ${escapeHtml(lead.utmContent || '—')} · воронка ${escapeHtml(lead.landingVariant)}`
-    : '';
-  const text = [
-    '🟣 <b>Нова заявка Europe Agency</b>',
-    '',
-    `<b>Ім’я:</b> ${escapeHtml(lead.name)}`,
-    `<b>Вік:</b> ${lead.age}`,
-    `<b>Країна:</b> ${escapeHtml(lead.country)}`,
-    `<b>Telegram:</b> @${escapeHtml(lead.telegram)}${instagramLine}`,
-    `<b>Досвід:</b> ${escapeHtml(lead.experience)}${messageLine}${sourceLine}${testLine}`,
-    '',
-    `<code>${lead.id}</code>`,
-  ].join('\n');
-
-  try {
-    const results = await Promise.all(chatIds.map(async (chatId) => {
-      const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text,
-          parse_mode: 'HTML',
-          disable_web_page_preview: true,
-          reply_markup: {
-            inline_keyboard: [[
-              { text: 'Написати кандидатці', url: `https://t.me/${lead.telegram}` },
-            ]],
-          },
-        }),
-      });
-      return response.ok;
-    }));
-    return results.every(Boolean);
-  } catch {
-    return false;
-  }
-}
-
-async function sendMetaLead(input: {
-  leadId: string;
-  sourceUrl: string;
-  ip: string | null;
-  userAgent: string;
-  fbp: string | null;
-  fbc: string | null;
-}) {
-  const config = runtimeEnv();
-  if (!config.META_PIXEL_ID || !config.META_ACCESS_TOKEN || !config.META_API_VERSION) return false;
-  if (!/^v\d+\.\d+$/.test(config.META_API_VERSION)) return false;
-
-  try {
-    const response = await fetch(
-      `https://graph.facebook.com/${config.META_API_VERSION}/${config.META_PIXEL_ID}/events`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          access_token: config.META_ACCESS_TOKEN,
-          ...(config.META_TEST_EVENT_CODE ? { test_event_code: config.META_TEST_EVENT_CODE } : {}),
-          data: [{
-            event_name: 'Lead',
-            event_time: Math.floor(Date.now() / 1000),
-            event_id: input.leadId,
-            event_source_url: input.sourceUrl,
-            action_source: 'website',
-            user_data: {
-              ...(input.ip ? { client_ip_address: input.ip } : {}),
-              client_user_agent: input.userAgent,
-              ...(input.fbp ? { fbp: input.fbp } : {}),
-              ...(input.fbc ? { fbc: input.fbc } : {}),
-            },
-          }],
-        }),
-      },
-    );
-    if (response.ok) return true;
-    const error = await response.json().catch(() => null) as {
-      error?: { code?: number; type?: string; message?: string };
-    } | null;
-    console.error('meta_capi_delivery_failed', {
-      status: response.status,
-      code: error?.error?.code || null,
-      type: error?.error?.type || null,
-      message: (error?.error?.message || 'unknown_error').slice(0, 240),
-    });
-    return false;
-  } catch (error) {
-    console.error('meta_capi_request_failed', {
-      message: error instanceof Error ? error.message.slice(0, 240) : 'unknown_error',
-    });
-    return false;
-  }
-}
 
 function requestCookie(request: Request, name: string) {
   const cookies = request.headers.get('cookie') || '';
@@ -139,6 +18,10 @@ function requestCookie(request: Request, name: string) {
 }
 
 export async function POST(request: Request) {
+  if (!runtimeEnv().LEAD_IP_SALT?.trim()) {
+    console.error('lead_intake_unavailable', { reason: 'rate_limit_salt_missing' });
+    return json({ ok: false, error: 'service_unavailable' }, 503);
+  }
   const raw = await request.text();
   if (raw.length > 32_000) return json({ ok: false, error: 'payload_too_large' }, 413);
 
@@ -153,7 +36,9 @@ export async function POST(request: Request) {
   if (!validation.ok) return json({ ok: false, error: validation.error }, 422);
 
   const db = await database();
-  const ip = request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for')?.split(',')[0].trim() || null;
+  const ip = request.headers.get('cf-connecting-ip')
+    || request.headers.get('x-forwarded-for')?.split(',')[0].trim()
+    || null;
   const ipHash = await hashIp(ip);
   const now = new Date();
   const nowIso = now.toISOString();
@@ -178,7 +63,8 @@ export async function POST(request: Request) {
   const sourceUrl = (request.headers.get('referer') || new URL(request.url).origin).slice(0, 1000);
   const fbp = requestCookie(request, '_fbp');
   const fbc = requestCookie(request, '_fbc');
-  await db.prepare(`INSERT INTO leads (
+
+  const statements: D1PreparedStatement[] = [db.prepare(`INSERT INTO leads (
     id, created_at, updated_at, status, name, age, country, telegram, instagram,
     experience, message, language, consent_at, analytics_consent, ip_hash, user_agent,
     utm_source, utm_medium, utm_campaign, utm_content, utm_term, fbclid,
@@ -187,23 +73,32 @@ export async function POST(request: Request) {
     ?, ?, ?, 'new',
     ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
     0, 0
-  )`)
-    .bind(
-      id, nowIso, nowIso, lead.name, lead.age, lead.country, lead.telegram,
-      lead.instagram, lead.experience, lead.message, lead.language, nowIso,
-      lead.analyticsConsent ? 1 : 0, ipHash, userAgent, lead.utmSource,
-      lead.utmMedium, lead.utmCampaign, lead.utmContent, lead.utmTerm,
-      lead.fbclid, lead.landingVariant,
-    ).run();
+  )`).bind(
+    id, nowIso, nowIso, lead.name, lead.age, lead.country, lead.telegram,
+    lead.instagram, lead.experience, lead.message, lead.language, nowIso,
+    lead.analyticsConsent ? 1 : 0, ipHash, userAgent, lead.utmSource,
+    lead.utmMedium, lead.utmCampaign, lead.utmContent, lead.utmTerm,
+    lead.fbclid, lead.landingVariant,
+  )];
 
-  const telegramNotified = await notifyTelegram({ id, ...lead });
-  const metaCapiSent = lead.analyticsConsent
-    ? await sendMetaLead({ leadId: id, sourceUrl, ip, userAgent, fbp, fbc })
-    : false;
+  const deliveryPayload = JSON.stringify({ sourceUrl, fbp, fbc });
+  const channels = lead.analyticsConsent
+    ? ['telegram', 'meta_capi', 'google_sheets']
+    : ['telegram', 'google_sheets'];
+  for (const channel of channels) {
+    statements.push(db.prepare(`INSERT OR IGNORE INTO delivery_tasks (
+      id, lead_id, channel, payload, status, attempts, available_at, created_at, updated_at
+    ) VALUES (?, ?, ?, ?, 'pending', 0, ?, ?, ?)`)
+      .bind(crypto.randomUUID(), id, channel, deliveryPayload, nowIso, nowIso, nowIso));
+  }
+  await db.batch(statements);
 
-  await db.prepare(
-    'UPDATE leads SET telegram_notified = ?, meta_capi_sent = ?, updated_at = ? WHERE id = ?',
-  ).bind(telegramNotified ? 1 : 0, metaCapiSent ? 1 : 0, new Date().toISOString(), id).run();
+  waitUntil(processDeliveryTasks({ leadId: id, limit: 3 }).catch((error) => {
+    console.error('lead_delivery_background_failed', {
+      leadId: id,
+      message: error instanceof Error ? error.message.slice(0, 160) : 'unknown_error',
+    });
+  }));
 
   return json({ ok: true, leadId: id });
 }

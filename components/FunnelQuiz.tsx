@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { focusLeadFormError, getLeadFormError, type LeadFormError } from '@/lib/form-error';
+import { hasAnalyticsConsent } from '@/lib/analytics-consent';
 import { trackMetaLead } from '@/lib/meta';
 
 type Props = { variant: 'f2-a' | 'f2-b' };
@@ -89,7 +90,7 @@ export default function FunnelQuiz({ variant }: Props) {
       website: form.get('website'), language: 'ru',
       adultConfirmed: Number.isInteger(age) && age >= 18,
       privacyConsent: true,
-      analyticsConsent: true,
+      analyticsConsent: hasAnalyticsConsent(),
       landingVariant: variant, ...tracking,
     };
     try {
