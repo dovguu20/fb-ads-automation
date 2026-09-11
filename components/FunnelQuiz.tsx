@@ -78,6 +78,7 @@ export default function FunnelQuiz({ variant }: Props) {
     setSubmitState('sending');
     const form = new FormData(event.currentTarget);
     const age = Number(form.get('age'));
+    const privacyConsent = form.get('privacyConsent') === 'on';
     const message = [
       `Смартфон: ${answers.phone}`,
       `Ритм раз в месяц: ${answers.monthly}`,
@@ -88,8 +89,8 @@ export default function FunnelQuiz({ variant }: Props) {
       telegram: form.get('telegram'), instagram: '',
       experience: answers.experience || 'none', message,
       website: form.get('website'), language: 'ru',
-      adultConfirmed: Number.isInteger(age) && age >= 18,
-      privacyConsent: true,
+      adultConfirmed: privacyConsent && Number.isInteger(age) && age >= 18,
+      privacyConsent,
       analyticsConsent: hasAnalyticsConsent(),
       landingVariant: variant, ...tracking,
     };
@@ -180,11 +181,12 @@ export default function FunnelQuiz({ variant }: Props) {
                   : 'Похоже, формат может тебе подойти'}</h2>
                 {!tracking.classicResult && hasFitConcern && <p className="f2-hint">Расскажем об условиях и вместе разберёмся, подходит ли тебе такой формат.</p>}
                 <div className="f2-result"><span>от $1 000 до $5 000 в месяц</span><small>выплаты моделей · рекорд $25 600 за месяц</small></div>
-                <form onSubmit={submit} onChange={() => { if (formError) { setFormError(null); setSubmitState('idle'); } }}>
+                <form method="post" action="/api/leads" onSubmit={submit} onChange={() => { if (formError) { setFormError(null); setSubmitState('idle'); } }}>
                   <label><span>Имя</span><input name="name" minLength={2} maxLength={80} autoComplete="name" placeholder="Как к тебе обращаться?" aria-invalid={formError?.field === 'name'} required /></label>
                   <label><span>Возраст</span><input name="age" type="number" inputMode="numeric" min="18" max="99" placeholder="Твой возраст" aria-invalid={formError?.field === 'age'} required /></label>
                   <label className="f2-wide"><span>Telegram</span><input name="telegram" minLength={5} maxLength={80} autoCapitalize="none" autoComplete="off" placeholder="Например, @anna" aria-invalid={formError?.field === 'telegram'} required /></label>
                   <label className="f2-honey" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+                  <label className="legal-consent"><input name="privacyConsent" type="checkbox" required /><span>Мне исполнилось 18 лет, и я соглашаюсь на обработку заявки согласно <a href="/privacy">политике конфиденциальности</a>.</span></label>
                   <button className="f2-submit" disabled={submitState === 'sending'} type="submit">{submitState === 'sending' ? 'Отправляем…' : 'Получить подробности'} <b>→</b></button>
                   <p className="f2-privacy-note">Нажимая кнопку, ты отправляешь данные Europe Agency для ответа на заявку. <a href="/privacy">Подробнее</a></p>
                   {submitState === 'error' && formError && <p className="f2-error" role="alert">{formError.message}</p>}
@@ -196,7 +198,7 @@ export default function FunnelQuiz({ variant }: Props) {
       </section>
 
       <button className="f2-back" type="button" onClick={() => setStep((current) => Math.max(0, current - 1))} disabled={step === 0 || submitState === 'success'}>← Назад</button>
-      <footer className="f2-footer"><span>Europe Agency · Europe</span><a href="/privacy">Конфиденциальность</a></footer>
+      <footer className="f2-footer"><span>Europe Agency · Europe</span><span className="legal-links"><a href="/privacy">Конфиденциальность</a><a href="/terms">Условия</a><a href="/data-deletion">Удаление данных</a></span></footer>
     </main>
   );
 }

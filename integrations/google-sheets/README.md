@@ -19,3 +19,7 @@ The webhook verifies an HMAC signature and deduplicates by `lead_id`. Team membe
 may edit `quality`, `outcome`, `notes`, and `reviewed_at`. Use `pending`, `good`, or
 `bad` for quality. The two columns beginning with `_` are technical and should not
 be edited.
+
+The script treats user-provided strings as text, so values beginning with spreadsheet
+formula characters cannot execute as formulas. An authenticated lead deletion in
+the Site also removes the matching mirror row when this webhook is configured.

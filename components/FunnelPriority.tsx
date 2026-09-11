@@ -33,12 +33,13 @@ export default function FunnelPriority({ variant }: Props) {
     setSubmitState('sending');
     const form = new FormData(event.currentTarget);
     const age = Number(form.get('age'));
+    const privacyConsent = form.get('privacyConsent') === 'on';
     const payload = {
       name: form.get('name'), age, country: tracking.country,
       telegram: form.get('telegram'), instagram: '', experience: form.get('experience'),
       message: 'Короткий лендинг F4', website: form.get('website'), language: 'ru',
-      adultConfirmed: Number.isInteger(age) && age >= 18,
-      privacyConsent: true, analyticsConsent: hasAnalyticsConsent(), landingVariant: variant, ...tracking,
+      adultConfirmed: privacyConsent && Number.isInteger(age) && age >= 18,
+      privacyConsent, analyticsConsent: hasAnalyticsConsent(), landingVariant: variant, ...tracking,
     };
     try {
       const response = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
@@ -88,12 +89,13 @@ export default function FunnelPriority({ variant }: Props) {
         ) : (
           <>
             <div className="f4-form-copy"><small>КОРОТКАЯ ЗАЯВКА</small><h2>Узнай все детали<br />в Telegram</h2><p>Заполни четыре поля. Менеджер лично ответит и объяснит условия сотрудничества.</p></div>
-            <form onSubmit={submit} onChange={() => { if (formError) { setFormError(null); setSubmitState('idle'); } }}>
+            <form method="post" action="/api/leads" onSubmit={submit} onChange={() => { if (formError) { setFormError(null); setSubmitState('idle'); } }}>
               <label><span>Имя</span><input name="name" minLength={2} maxLength={80} autoComplete="name" placeholder="Как к тебе обращаться?" aria-invalid={formError?.field === 'name'} required /></label>
               <label><span>Возраст</span><input name="age" type="number" min="18" max="99" inputMode="numeric" placeholder="Твой возраст" aria-invalid={formError?.field === 'age'} required /></label>
               <label><span>Опыт</span><select name="experience" defaultValue="" aria-invalid={formError?.field === 'experience'} required><option value="" disabled>Выбери вариант</option><option value="none">Нет опыта</option><option value="beginner">Только начинаю</option><option value="creator">Уже создаю контент</option><option value="professional">Есть профессиональный опыт</option></select></label>
               <label><span>Telegram</span><input name="telegram" minLength={5} maxLength={80} autoCapitalize="none" autoComplete="off" placeholder="Например, @anna" aria-invalid={formError?.field === 'telegram'} required /></label>
               <label className="f4-honey" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+              <label className="legal-consent"><input name="privacyConsent" type="checkbox" required /><span>Мне исполнилось 18 лет, и я соглашаюсь на обработку заявки согласно <a href="/privacy">политике конфиденциальности</a>.</span></label>
               <button type="submit" disabled={submitState === 'sending'}>{submitState === 'sending' ? 'Отправляем…' : 'Получить подробности'} <b>→</b></button>
               <p className="f4-privacy">Нажимая кнопку, ты отправляешь данные Europe Agency для ответа на заявку. <a href="/privacy">Подробнее</a></p>
               {submitState === 'error' && formError && <p className="f4-error" role="alert">{formError.message}</p>}
@@ -102,7 +104,7 @@ export default function FunnelPriority({ variant }: Props) {
         )}
       </section>
 
-      <footer className="f4-footer"><span>Europe Agency · Europe</span><a href="/privacy">Конфиденциальность</a></footer>
+      <footer className="f4-footer"><span>Europe Agency · Europe</span><span className="legal-links"><a href="/privacy">Конфиденциальность</a><a href="/terms">Условия</a><a href="/data-deletion">Удаление данных</a></span></footer>
     </main>
   );
 }

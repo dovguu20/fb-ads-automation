@@ -25,6 +25,13 @@ function response(data) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
+function safeCell(value) {
+  if (value === null || value === undefined) return '';
+  if (typeof value === 'number') return value;
+  var text = String(value);
+  return /^[\u0000-\u0020]*[=+\-@]/.test(text) ? "'" + text : text;
+}
+
 function doPost(event) {
   var properties = PropertiesService.getScriptProperties();
   var secret = properties.getProperty('WEBHOOK_SECRET');
@@ -54,6 +61,16 @@ function doPost(event) {
   try {
     var sheet = SpreadsheetApp.openById(spreadsheetId).getSheets()[0];
     if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
+    if (lead.action === 'delete') {
+      if (!lead.id || sheet.getLastRow() < 2) return response({ ok: true, deleted: false });
+      var match = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1)
+        .createTextFinder(String(lead.id))
+        .matchEntireCell(true)
+        .findNext();
+      if (!match) return response({ ok: true, deleted: false });
+      sheet.deleteRow(match.getRow());
+      return response({ ok: true, deleted: true });
+    }
     if (sheet.getLastRow() > 1) {
       var duplicate = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1)
         .createTextFinder(String(lead.id))
@@ -62,9 +79,10 @@ function doPost(event) {
       if (duplicate) return response({ ok: true, duplicate: true });
     }
     sheet.appendRow([
-      lead.id, lead.createdAt, lead.name, lead.age, lead.country, lead.telegram,
-      lead.experience, lead.status, lead.campaign, lead.creative, lead.funnel,
-      lead.source, 'pending', '', '', '', '', ''
+      safeCell(lead.id), safeCell(lead.createdAt), safeCell(lead.name), safeCell(lead.age),
+      safeCell(lead.country), safeCell(lead.telegram), safeCell(lead.experience),
+      safeCell(lead.status), safeCell(lead.campaign), safeCell(lead.creative),
+      safeCell(lead.funnel), safeCell(lead.source), 'pending', '', '', '', '', ''
     ]);
     return response({ ok: true });
   } finally {

@@ -107,7 +107,7 @@ export default function Landing() {
           {state === 'success' ? (
             <div className="successBox" role="status"><span>✓</span><h3>{t.success}</h3><p>{t.successText}</p><button className="textButton" onClick={() => setState('idle')}>{t.apply}</button></div>
           ) : (
-            <form onSubmit={submit}>
+            <form method="post" action="/api/leads" onSubmit={submit}>
               <div className="fieldGrid">
                 <label>{t.name}<input name="name" placeholder={t.namePh} minLength={2} maxLength={80} required /></label>
                 <label>{t.age}<input name="age" type="number" inputMode="numeric" min="18" max="99" placeholder="18+" required /></label>
@@ -135,7 +135,7 @@ export default function Landing() {
         <div className="faqList"><details><summary>{t.q1}</summary><p>{t.a1}</p></details><details><summary>{t.q2}</summary><p>{t.a2}</p></details><details><summary>{t.q3}</summary><p>{t.a3}</p></details></div>
       </section>
 
-      <footer><div className="shell footerInner"><div className="brand"><span className="brandMark">S</span><span>STUDIO MODELS</span></div><p>© 2026 · Adults 18+ only · SFW content</p><a href="/privacy">{t.privacy}</a></div></footer>
+      <footer><div className="shell footerInner"><div className="brand"><span className="brandMark">S</span><span>STUDIO MODELS</span></div><p>© 2026 · Adults 18+ only · SFW content</p><span className="legal-links"><a href="/privacy">{t.privacy}</a><a href="/terms">Terms</a><a href="/data-deletion">Data deletion</a></span></div></footer>
     </main>
   );
 }

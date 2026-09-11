@@ -197,6 +197,26 @@ async function deliverGoogleSheets(lead: LeadRow) {
   if (!result?.ok) throw new Error('google_sheets_delivery_rejected');
 }
 
+export async function deleteGoogleSheetsLead(leadId: string) {
+  const config = runtimeEnv();
+  const url = config.GOOGLE_SHEETS_WEBHOOK_URL;
+  const secret = config.GOOGLE_SHEETS_WEBHOOK_SECRET;
+  if (!url || !secret) return { configured: false, deleted: false };
+  if (!/^https:\/\/script\.google\.com\//i.test(url)) throw new Error('google_sheets_url_invalid');
+
+  const payload = JSON.stringify({ action: 'delete', id: leadId });
+  const response = await fetch(url, {
+    method: 'POST',
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ payload, signature: await hmacSha256(secret, payload) }),
+  });
+  if (!response.ok) throw new Error(`google_sheets_delete_failed_${response.status}`);
+  const result = await response.json().catch(() => null) as { ok?: boolean; deleted?: boolean } | null;
+  if (!result?.ok) throw new Error('google_sheets_delete_rejected');
+  return { configured: true, deleted: Boolean(result.deleted) };
+}
+
 async function deliver(channel: DeliveryChannel, lead: LeadRow, payload: DeliveryPayload) {
   if (channel === 'telegram') return deliverTelegram(lead);
   if (channel === 'meta_capi') return deliverMeta(lead, payload);
@@ -211,6 +231,12 @@ function retryAt(attempts: number) {
 export async function processDeliveryTasks(options: { leadId?: string; limit?: number } = {}) {
   const db = await database();
   const now = new Date().toISOString();
+  const staleBefore = new Date(Date.now() - 5 * 60 * 1000).toISOString();
+  await db.prepare(`UPDATE delivery_tasks
+    SET status = CASE WHEN attempts >= ? THEN 'dead' ELSE 'retry' END,
+        available_at = ?, last_error = 'processing_lease_expired', updated_at = ?
+    WHERE status = 'processing' AND updated_at < ?`)
+    .bind(MAX_ATTEMPTS, now, now, staleBefore).run();
   const limit = Math.min(Math.max(options.limit || 20, 1), 50);
   const query = options.leadId
     ? db.prepare(`SELECT id, lead_id, channel, payload, attempts FROM delivery_tasks

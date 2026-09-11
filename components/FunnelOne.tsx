@@ -36,6 +36,7 @@ export default function FunnelOne({ variant }: Props) {
     setState('sending');
     const form = new FormData(event.currentTarget);
     const age = Number(form.get('age'));
+    const privacyConsent = form.get('privacyConsent') === 'on';
     const payload = {
       name: form.get('name'),
       age,
@@ -46,8 +47,8 @@ export default function FunnelOne({ variant }: Props) {
       message: '',
       website: form.get('website'),
       language: 'ru',
-      adultConfirmed: Number.isInteger(age) && age >= 18,
-      privacyConsent: true,
+      adultConfirmed: privacyConsent && Number.isInteger(age) && age >= 18,
+      privacyConsent,
       analyticsConsent: hasAnalyticsConsent(),
       landingVariant: variant,
       ...tracking,
@@ -174,12 +175,13 @@ export default function FunnelOne({ variant }: Props) {
               <a href="https://t.me/Agency_EU" rel="noreferrer" target="_blank">Открыть Telegram ↗</a>
             </div>
           ) : (
-            <form onSubmit={submit} onChange={() => { if (formError) { setFormError(null); setState('idle'); } }}>
+            <form method="post" action="/api/leads" onSubmit={submit} onChange={() => { if (formError) { setFormError(null); setState('idle'); } }}>
               <label><span>01 · Имя</span><input name="name" minLength={2} maxLength={80} placeholder="Как к тебе обращаться?" autoComplete="name" aria-invalid={formError?.field === 'name'} required /></label>
               <label><span>02 · Возраст</span><input name="age" type="number" min="18" max="99" inputMode="numeric" placeholder="Твой возраст" aria-invalid={formError?.field === 'age'} required /></label>
               <label><span>03 · Опыт</span><select name="experience" defaultValue="" aria-invalid={formError?.field === 'experience'} required><option value="" disabled>Выбери вариант</option><option value="none">Нет опыта</option><option value="beginner">Только начинаю</option><option value="creator">Уже создаю контент</option><option value="professional">Есть профессиональный опыт</option></select></label>
               <label><span>04 · Telegram</span><input name="telegram" minLength={5} maxLength={80} placeholder="Например, @anna" autoCapitalize="none" autoComplete="off" aria-invalid={formError?.field === 'telegram'} required /></label>
               <label className="f1-honey" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+              <label className="legal-consent"><input name="privacyConsent" type="checkbox" required /><span>Мне исполнилось 18 лет, и я соглашаюсь на обработку заявки согласно <a href="/privacy">политике конфиденциальности</a>.</span></label>
               <button className="f1-submit" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Отправляем…' : 'Отправить заявку'} <span>→</span></button>
               <p className="f1-privacy-note">Нажимая кнопку, ты отправляешь данные Europe Agency для ответа на заявку. <a href="/privacy">Подробнее</a></p>
               {state === 'error' && formError && <p className="f1-error" role="alert">{formError.message}</p>}
@@ -188,7 +190,7 @@ export default function FunnelOne({ variant }: Props) {
         </div>
       </section>
 
-      <footer className="f1-footer"><a className="f1-brand" href="#top"><span>EA</span><b>Europe Agency</b></a><a href="/privacy">Конфиденциальность</a></footer>
+      <footer className="f1-footer"><a className="f1-brand" href="#top"><span>EA</span><b>Europe Agency</b></a><span className="legal-links"><a href="/privacy">Конфиденциальность</a><a href="/terms">Условия</a><a href="/data-deletion">Удаление данных</a></span></footer>
     </main>
   );
 }
