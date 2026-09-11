@@ -1,4 +1,5 @@
 import { database, escapeHtml, runtimeEnv } from '@/lib/server';
+import { deliverTelegramRecipients } from '@/lib/telegram-delivery';
 
 export const DELIVERY_CHANNELS = ['telegram', 'meta_capi', 'google_sheets'] as const;
 export type DeliveryChannel = typeof DELIVERY_CHANNELS[number];
@@ -26,6 +27,7 @@ type DeliveryPayload = {
   sourceUrl?: string;
   fbp?: string | null;
   fbc?: string | null;
+  telegramDeliveredRecipientKeys?: string[];
 };
 
 type DeliveryTask = {
@@ -75,7 +77,11 @@ async function hmacSha256(secret: string, value: string) {
   return [...new Uint8Array(signature)].map((part) => part.toString(16).padStart(2, '0')).join('');
 }
 
-async function deliverTelegram(lead: LeadRow) {
+async function deliverTelegram(
+  lead: LeadRow,
+  payload: DeliveryPayload,
+  saveProgress: (payload: DeliveryPayload) => Promise<void>,
+) {
   const config = runtimeEnv();
   const token = config.TELEGRAM_BOT_TOKEN;
   const chatIds = (config.TELEGRAM_CHAT_IDS || config.TELEGRAM_CHAT_ID || '')
@@ -104,24 +110,33 @@ async function deliverTelegram(lead: LeadRow) {
     `<code>${lead.id}</code>`,
   ].join('\n');
 
-  const responses = await Promise.all(chatIds.map((chatId) => fetch(
-    `https://api.telegram.org/bot${token}/sendMessage`,
-    {
-      method: 'POST',
-      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text,
-        parse_mode: 'HTML',
-        disable_web_page_preview: true,
-        reply_markup: {
-          inline_keyboard: [[{ text: 'Написати кандидатці', url: `https://t.me/${lead.telegram}` }]],
-        },
-      }),
+  const recipientSecret = config.LEAD_IP_SALT || token;
+  await deliverTelegramRecipients({
+    chatIds,
+    deliveredRecipientKeys: payload.telegramDeliveredRecipientKeys,
+    recipientKey: (chatId) => hmacSha256(recipientSecret, chatId),
+    send: async (chatId) => {
+      const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: 'POST',
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text,
+          parse_mode: 'HTML',
+          disable_web_page_preview: true,
+          reply_markup: {
+            inline_keyboard: [[{ text: 'Написати кандидатці', url: `https://t.me/${lead.telegram}` }]],
+          },
+        }),
+      });
+      if (!response.ok) throw new Error('telegram_delivery_failed');
     },
-  )));
-  if (!responses.every((response) => response.ok)) throw new Error('telegram_delivery_failed');
+    checkpoint: async (deliveredRecipientKeys) => {
+      payload.telegramDeliveredRecipientKeys = deliveredRecipientKeys;
+      await saveProgress(payload);
+    },
+  });
 }
 
 async function deliverMeta(lead: LeadRow, payload: DeliveryPayload) {
@@ -217,8 +232,13 @@ export async function deleteGoogleSheetsLead(leadId: string) {
   return { configured: true, deleted: Boolean(result.deleted) };
 }
 
-async function deliver(channel: DeliveryChannel, lead: LeadRow, payload: DeliveryPayload) {
-  if (channel === 'telegram') return deliverTelegram(lead);
+async function deliver(
+  channel: DeliveryChannel,
+  lead: LeadRow,
+  payload: DeliveryPayload,
+  saveProgress: (payload: DeliveryPayload) => Promise<void>,
+) {
+  if (channel === 'telegram') return deliverTelegram(lead, payload, saveProgress);
   if (channel === 'meta_capi') return deliverMeta(lead, payload);
   return deliverGoogleSheets(lead);
 }
@@ -281,7 +301,13 @@ export async function processDeliveryTasks(options: { leadId?: string; limit?: n
     }
 
     try {
-      await deliver(task.channel, lead, payload);
+      await deliver(task.channel, lead, payload, async (updatedPayload) => {
+        const progressAt = new Date().toISOString();
+        const progress = await db.prepare(`UPDATE delivery_tasks SET payload = ?, updated_at = ?
+          WHERE id = ? AND status = 'processing'`)
+          .bind(JSON.stringify(updatedPayload), progressAt, task.id).run();
+        if (!progress.meta.changes) throw new Error('delivery_progress_checkpoint_failed');
+      });
       const deliveredAt = new Date().toISOString();
       await db.prepare(`UPDATE delivery_tasks
         SET status = 'delivered', delivered_at = ?, updated_at = ?, last_error = NULL
