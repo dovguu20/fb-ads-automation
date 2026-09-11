@@ -3,6 +3,7 @@ const HEADERS = [
   'status', 'campaign', 'creative', 'funnel', 'source',
   'quality', 'outcome', 'notes', 'reviewed_at', '_review_sync_key', '_review_sync_error'
 ];
+const DELETION_SHEET_NAME = '_deleted_leads';
 
 function hex(bytes) {
   return bytes.map(function (value) {
@@ -32,6 +33,35 @@ function safeCell(value) {
   return /^[\u0000-\u0020]*[=+\-@]/.test(text) ? "'" + text : text;
 }
 
+function deletionKey(leadId) {
+  return hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(leadId)));
+}
+
+function getLeadSheet(spreadsheet) {
+  var sheets = spreadsheet.getSheets();
+  for (var index = 0; index < sheets.length; index += 1) {
+    if (sheets[index].getName() !== DELETION_SHEET_NAME) return sheets[index];
+  }
+  return spreadsheet.insertSheet('Leads', 0);
+}
+
+function getDeletionSheet(spreadsheet) {
+  var sheet = spreadsheet.getSheetByName(DELETION_SHEET_NAME);
+  if (sheet) return sheet;
+  sheet = spreadsheet.insertSheet(DELETION_SHEET_NAME);
+  sheet.appendRow(['lead_id', 'deleted_at']);
+  sheet.hideSheet();
+  return sheet;
+}
+
+function findLeadRow(sheet, leadId) {
+  if (!leadId || sheet.getLastRow() < 2) return null;
+  return sheet.getRange(2, 1, sheet.getLastRow() - 1, 1)
+    .createTextFinder(String(leadId))
+    .matchEntireCell(true)
+    .findNext();
+}
+
 function doPost(event) {
   var properties = PropertiesService.getScriptProperties();
   var secret = properties.getProperty('WEBHOOK_SECRET');
@@ -59,25 +89,22 @@ function doPost(event) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    var sheet = SpreadsheetApp.openById(spreadsheetId).getSheets()[0];
+    var spreadsheet = SpreadsheetApp.openById(spreadsheetId);
+    var sheet = getLeadSheet(spreadsheet);
+    var deletionSheet = getDeletionSheet(spreadsheet);
     if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
     if (lead.action === 'delete') {
-      if (!lead.id || sheet.getLastRow() < 2) return response({ ok: true, deleted: false });
-      var match = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1)
-        .createTextFinder(String(lead.id))
-        .matchEntireCell(true)
-        .findNext();
-      if (!match) return response({ ok: true, deleted: false });
-      sheet.deleteRow(match.getRow());
-      return response({ ok: true, deleted: true });
+      if (!lead.id) return response({ ok: false, error: 'missing_lead_id' });
+      var tombstoneKey = deletionKey(lead.id);
+      var tombstone = findLeadRow(deletionSheet, tombstoneKey);
+      if (!tombstone) deletionSheet.appendRow([tombstoneKey, new Date().toISOString()]);
+      var match = findLeadRow(sheet, lead.id);
+      if (match) sheet.deleteRow(match.getRow());
+      return response({ ok: true, deleted: Boolean(match), tombstoned: true });
     }
-    if (sheet.getLastRow() > 1) {
-      var duplicate = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1)
-        .createTextFinder(String(lead.id))
-        .matchEntireCell(true)
-        .findNext();
-      if (duplicate) return response({ ok: true, duplicate: true });
-    }
+    if (findLeadRow(deletionSheet, deletionKey(lead.id))) return response({ ok: true, suppressed: true });
+    var duplicate = findLeadRow(sheet, lead.id);
+    if (duplicate) return response({ ok: true, duplicate: true });
     sheet.appendRow([
       safeCell(lead.id), safeCell(lead.createdAt), safeCell(lead.name), safeCell(lead.age),
       safeCell(lead.country), safeCell(lead.telegram), safeCell(lead.experience),
@@ -107,7 +134,7 @@ function syncReviews() {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    var sheet = SpreadsheetApp.openById(spreadsheetId).getSheets()[0];
+    var sheet = getLeadSheet(SpreadsheetApp.openById(spreadsheetId));
     var lastRow = sheet.getLastRow();
     if (lastRow < 2) return;
     var rows = sheet.getRange(2, 1, lastRow - 1, HEADERS.length).getValues();

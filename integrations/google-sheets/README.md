@@ -22,4 +22,6 @@ be edited.
 
 The script treats user-provided strings as text, so values beginning with spreadsheet
 formula characters cannot execute as formulas. An authenticated lead deletion in
-the Site also removes the matching mirror row when this webhook is configured.
+the Site also removes the matching mirror row when this webhook is configured. A
+hidden `_deleted_leads` sheet keeps only a one-way hash of the deleted lead ID and a
+timestamp so a delayed delivery cannot recreate the deleted row.
