@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Manrope } from 'next/font/google';
 import MetaPixel from '@/components/MetaPixel';
-import AnalyticsConsentBanner from '@/components/AnalyticsConsent';
 import './globals.css';
 
 const manrope = Manrope({ variable: '--font-manrope', subsets: ['latin', 'cyrillic'] });
@@ -29,7 +28,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className={manrope.variable}>
         {children}
         <MetaPixel />
-        <AnalyticsConsentBanner />
       </body>
     </html>
   );

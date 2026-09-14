@@ -16,24 +16,26 @@ function subscribe(callback: () => void) {
   };
 }
 
-export default function AnalyticsConsentBanner() {
+export default function AnalyticsPreferences() {
   const choice = useSyncExternalStore(subscribe, readAnalyticsConsent, () => 'denied');
-  if (choice) return null;
+
+  const deny = () => {
+    setAnalyticsConsent('denied');
+    // Reload to unload an already-loaded Pixel script after revoking consent.
+    window.location.reload();
+  };
 
   return (
-    <aside className="analyticsConsent" role="dialog" aria-label="Настройки рекламной аналитики">
-      <div>
-        <strong>Рекламная аналитика</strong>
-        <p>Можно разрешить Meta Pixel для измерения рекламы. Заявку можно отправить и без аналитики.</p>
-      </div>
-      <div className="analyticsConsentActions">
-        <button type="button" onClick={() => setAnalyticsConsent('denied')}>
-          Только необходимые
+    <div className="analyticsPreferences">
+      <p aria-live="polite">Сейчас рекламная аналитика {choice === 'granted' ? 'разрешена' : 'отключена'}.</p>
+      <div className="analyticsPreferencesActions">
+        <button type="button" aria-pressed={choice !== 'granted'} onClick={deny}>
+          Отключить аналитику
         </button>
-        <button type="button" className="analyticsConsentAccept" onClick={() => setAnalyticsConsent('granted')}>
+        <button type="button" aria-pressed={choice === 'granted'} onClick={() => setAnalyticsConsent('granted')}>
           Разрешить аналитику
         </button>
       </div>
-    </aside>
+    </div>
   );
 }
