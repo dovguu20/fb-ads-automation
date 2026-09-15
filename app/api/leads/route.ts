@@ -1,6 +1,7 @@
 import { waitUntil } from 'cloudflare:workers';
 import { processDeliveryTasks } from '@/lib/delivery';
 import { validateLead } from '@/lib/lead';
+import { metaMeasurementBasis } from '@/lib/meta-measurement';
 import { database, hashIp, json, runtimeEnv } from '@/lib/server';
 
 const TEN_MINUTES = 10 * 60 * 1000;
@@ -52,6 +53,8 @@ export async function POST(request: Request) {
   }
 
   const lead = validation.data;
+  const requestCountry = (request as Request & { cf?: { country?: string } }).cf?.country;
+  const metaBasis = metaMeasurementBasis(requestCountry, lead.analyticsConsent, lead.metaMeasurementOptOut);
   const duplicateSince = new Date(now.getTime() - 6 * 60 * 60 * 1000).toISOString();
   const duplicate = await db.prepare(
     'SELECT id FROM leads WHERE telegram = ? AND created_at >= ? LIMIT 1',
@@ -81,8 +84,14 @@ export async function POST(request: Request) {
     lead.fbclid, lead.landingVariant,
   )];
 
-  const deliveryPayload = JSON.stringify({ sourceUrl, fbp, fbc });
-  const channels = lead.analyticsConsent
+  const deliveryPayload = JSON.stringify({
+    sourceUrl,
+    metaBasis,
+    // Cookie-derived Meta identifiers require the visitor's separate Pixel consent.
+    fbp: metaBasis === 'consent' ? fbp : null,
+    fbc: metaBasis === 'consent' ? fbc : null,
+  });
+  const channels = metaBasis !== 'none'
     ? ['telegram', 'meta_capi', 'google_sheets']
     : ['telegram', 'google_sheets'];
   for (const channel of channels) {

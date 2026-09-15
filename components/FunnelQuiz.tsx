@@ -2,9 +2,9 @@
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { focusLeadFormError, getLeadFormError, type LeadFormError } from '@/lib/form-error';
-import { hasAnalyticsConsent } from '@/lib/analytics-consent';
+import { hasAnalyticsConsent, readAnalyticsConsent } from '@/lib/analytics-consent';
 import { trackMetaLead } from '@/lib/meta';
-import AnalyticsOptIn from '@/components/AnalyticsOptIn';
+import MetaMeasurementNotice from '@/components/MetaMeasurementNotice';
 
 type Props = { variant: 'f2-a' | 'f2-b' };
 type QuizAnswers = { phone: string; experience: string; monthly: string; priority: string };
@@ -92,7 +92,8 @@ export default function FunnelQuiz({ variant }: Props) {
       website: form.get('website'), language: 'ru',
       adultConfirmed: privacyConsent && Number.isInteger(age) && age >= 18,
       privacyConsent,
-      analyticsConsent: form.get('analyticsConsent') === 'on' && hasAnalyticsConsent(),
+      analyticsConsent: hasAnalyticsConsent(),
+      metaMeasurementOptOut: readAnalyticsConsent() === 'denied',
       landingVariant: variant, ...tracking,
     };
     try {
@@ -188,7 +189,7 @@ export default function FunnelQuiz({ variant }: Props) {
                   <label className="f2-wide"><span>Telegram</span><input name="telegram" minLength={5} maxLength={80} autoCapitalize="none" autoComplete="off" placeholder="Например, @anna" aria-invalid={formError?.field === 'telegram'} required /></label>
                   <label className="f2-honey" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
                   <label className="legal-consent"><input name="privacyConsent" type="checkbox" required /><span>Мне исполнилось 18 лет, и я соглашаюсь на обработку заявки согласно <a href="/privacy">политике конфиденциальности</a>.</span></label>
-                  <AnalyticsOptIn />
+                  <MetaMeasurementNotice />
                   <button className="f2-submit" disabled={submitState === 'sending'} type="submit">{submitState === 'sending' ? 'Отправляем…' : 'Получить подробности'} <b>→</b></button>
                   <p className="f2-privacy-note">Нажимая кнопку, ты отправляешь данные Europe Agency для ответа на заявку. <a href="/privacy">Подробнее</a></p>
                   {submitState === 'error' && formError && <p className="f2-error" role="alert">{formError.message}</p>}

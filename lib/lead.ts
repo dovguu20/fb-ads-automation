@@ -16,6 +16,7 @@ export type LeadInput = {
   adultConfirmed?: unknown;
   privacyConsent?: unknown;
   analyticsConsent?: unknown;
+  metaMeasurementOptOut?: unknown;
   website?: unknown;
   utmSource?: unknown;
   utmMedium?: unknown;
@@ -36,6 +37,7 @@ export type ValidLead = {
   message: string | null;
   language: string;
   analyticsConsent: boolean;
+  metaMeasurementOptOut: boolean;
   utmSource: string | null;
   utmMedium: string | null;
   utmCampaign: string | null;
@@ -97,6 +99,7 @@ export function validateLead(input: LeadInput): { ok: true; data: ValidLead } | 
       message,
       language,
       analyticsConsent: input.analyticsConsent === true,
+      metaMeasurementOptOut: input.metaMeasurementOptOut === true,
       utmSource: cleanTracking(input.utmSource),
       utmMedium: cleanTracking(input.utmMedium),
       utmCampaign: cleanTracking(input.utmCampaign),

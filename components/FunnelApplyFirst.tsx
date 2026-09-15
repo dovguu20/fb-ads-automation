@@ -2,9 +2,9 @@
 
 import { FormEvent, useMemo, useState } from 'react';
 import { focusLeadFormError, getLeadFormError, type LeadFormError } from '@/lib/form-error';
-import { hasAnalyticsConsent } from '@/lib/analytics-consent';
+import { hasAnalyticsConsent, readAnalyticsConsent } from '@/lib/analytics-consent';
 import { trackMetaLead } from '@/lib/meta';
-import AnalyticsOptIn from '@/components/AnalyticsOptIn';
+import MetaMeasurementNotice from '@/components/MetaMeasurementNotice';
 
 type Props = { variant: 'f5-a' | 'f5-b' };
 type SubmitState = 'idle' | 'sending' | 'success' | 'error';
@@ -40,7 +40,8 @@ export default function FunnelApplyFirst({ variant }: Props) {
       telegram: form.get('telegram'), instagram: '', experience: form.get('experience'),
       message: 'Заявка после просмотра условий F5', website: form.get('website'), language: 'ru',
       adultConfirmed: privacyConsent && Number.isInteger(age) && age >= 18,
-      privacyConsent, analyticsConsent: form.get('analyticsConsent') === 'on' && hasAnalyticsConsent(), landingVariant: variant, ...tracking,
+      privacyConsent, analyticsConsent: hasAnalyticsConsent(),
+      metaMeasurementOptOut: readAnalyticsConsent() === 'denied', landingVariant: variant, ...tracking,
     };
     try {
       const response = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
@@ -118,7 +119,7 @@ export default function FunnelApplyFirst({ variant }: Props) {
                 <label><span>Telegram</span><input name="telegram" minLength={5} maxLength={80} autoCapitalize="none" autoComplete="off" placeholder="Например, @anna" aria-invalid={formError?.field === 'telegram'} required /></label>
                 <label className="f5-honey" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
                 <label className="legal-consent"><input name="privacyConsent" type="checkbox" required /><span>Мне исполнилось 18 лет, и я соглашаюсь на обработку заявки согласно <a href="/privacy">политике конфиденциальности</a>.</span></label>
-                <AnalyticsOptIn />
+                <MetaMeasurementNotice />
                 <button type="submit" disabled={submitState === 'sending'}>{submitState === 'sending' ? 'Отправляем…' : 'Получить подробности'} <b>→</b></button>
                 <p className="f5-privacy">Нажимая кнопку, ты отправляешь данные Europe Agency для ответа на заявку. <a href="/privacy">Подробнее</a></p>
                 {submitState === 'error' && formError && <p className="f5-error" role="alert">{formError.message}</p>}

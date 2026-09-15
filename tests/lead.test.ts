@@ -33,7 +33,16 @@ test('accepts a valid adult lead from an allowed country', () => {
 test('analytics permission is optional and defaults to off', () => {
   const result = validateLead({ ...valid, analyticsConsent: undefined });
   assert.equal(result.ok, true);
-  if (result.ok) assert.equal(result.data.analyticsConsent, false);
+  if (result.ok) {
+    assert.equal(result.data.analyticsConsent, false);
+    assert.equal(result.data.metaMeasurementOptOut, false);
+  }
+});
+
+test('explicit measurement refusal is carried to the server', () => {
+  const result = validateLead({ ...valid, analyticsConsent: false, metaMeasurementOptOut: true });
+  assert.equal(result.ok, true);
+  if (result.ok) assert.equal(result.data.metaMeasurementOptOut, true);
 });
 
 test('rejects unsupported geographies and invalid fields precisely', () => {

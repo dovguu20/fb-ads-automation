@@ -126,6 +126,8 @@ footer { border-top: 1px solid var(--line); background: #fff; }
 .legal-consent > span { display: inline !important; margin: 0 !important; color: inherit !important; font: inherit !important; letter-spacing: 0 !important; text-transform: none !important; }
 .analytics-opt-in { padding-top: 10px; border-top: 1px solid var(--line, #ddd); }
 .legal-consent a, .legal-links a { text-decoration: underline; text-underline-offset: 2px; }
+.meta-measurement-notice { grid-column: 1 / -1; margin: 3px 0 !important; color: var(--muted, #6b6573); font-size: 13px; line-height: 1.5; text-transform: none !important; letter-spacing: 0 !important; }
+.meta-measurement-notice a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .legal-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
 @media (max-width: 820px) {
   .hero { grid-template-columns: 1fr; gap: 44px; padding-block: 48px 72px; }

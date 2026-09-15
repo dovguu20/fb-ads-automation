@@ -27,7 +27,11 @@ export default function AnalyticsPreferences() {
 
   return (
     <div className="analyticsPreferences">
-      <p aria-live="polite">Сейчас рекламная аналитика {choice === 'granted' ? 'разрешена' : 'отключена'}.</p>
+      <p aria-live="polite">{choice === 'granted'
+        ? 'Рекламная аналитика разрешена, включая Meta Pixel.'
+        : choice === 'denied'
+          ? 'Рекламная аналитика отключена для новых заявок.'
+          : 'Meta Pixel отключён. Ограниченную серверную оценку заявок из Украины можно отключить ниже.'}</p>
       <div className="analyticsPreferencesActions">
         <button type="button" aria-pressed={choice !== 'granted'} onClick={deny}>
           Отключить аналитику

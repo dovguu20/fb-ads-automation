@@ -25,6 +25,7 @@ type LeadRow = {
 
 type DeliveryPayload = {
   sourceUrl?: string;
+  metaBasis?: 'consent' | 'ua_interest' | 'none';
   fbp?: string | null;
   fbc?: string | null;
   telegramDeliveredRecipientKeys?: string[];
@@ -145,7 +146,9 @@ async function deliverMeta(lead: LeadRow, payload: DeliveryPayload) {
     throw new Error('meta_not_configured');
   }
   if (!/^v\d+\.\d+$/.test(config.META_API_VERSION)) throw new Error('meta_version_invalid');
-  if (!lead.analytics_consent) return;
+  // Legacy consent-based tasks have no metaBasis; new UA tasks preserve their
+  // non-consent measurement basis in the durable delivery outbox payload.
+  if (payload.metaBasis === 'none' || (!payload.metaBasis && !lead.analytics_consent)) return;
 
   const eventTime = Math.floor(new Date(lead.created_at).getTime() / 1000);
   const fbc = payload.fbc || (lead.fbclid ? `fb.1.${eventTime * 1000}.${lead.fbclid}` : null);
@@ -166,8 +169,9 @@ async function deliverMeta(lead: LeadRow, payload: DeliveryPayload) {
           action_source: 'website',
           user_data: {
             client_user_agent: lead.user_agent,
-            external_id: [await sha256(lead.id)],
-            ...(payload.fbp ? { fbp: payload.fbp } : {}),
+            ...(payload.metaBasis === 'consent' || (!payload.metaBasis && lead.analytics_consent)
+              ? { external_id: [await sha256(lead.id)], ...(payload.fbp ? { fbp: payload.fbp } : {}) }
+              : {}),
             ...(fbc ? { fbc } : {}),
           },
         }],

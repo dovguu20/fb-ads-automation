@@ -2,9 +2,9 @@
 
 import { FormEvent, useMemo, useState } from 'react';
 import { focusLeadFormError, getLeadFormError, type LeadFormError } from '@/lib/form-error';
-import { hasAnalyticsConsent } from '@/lib/analytics-consent';
+import { hasAnalyticsConsent, readAnalyticsConsent } from '@/lib/analytics-consent';
 import { trackMetaLead } from '@/lib/meta';
-import AnalyticsOptIn from '@/components/AnalyticsOptIn';
+import MetaMeasurementNotice from '@/components/MetaMeasurementNotice';
 
 type Props = { variant: 'f3-a' | 'f3-b' };
 type SubmitState = 'idle' | 'sending' | 'success' | 'error';
@@ -77,7 +77,8 @@ export default function FunnelPreview({ variant }: Props) {
       message: `Диалог: открыты темы ${answeredTopics.join(', ')}`,
       website: form.get('website'), language: 'ru',
       adultConfirmed: privacyConsent && Number.isInteger(age) && age >= 18,
-      privacyConsent, analyticsConsent: form.get('analyticsConsent') === 'on' && hasAnalyticsConsent(),
+      privacyConsent, analyticsConsent: hasAnalyticsConsent(),
+      metaMeasurementOptOut: readAnalyticsConsent() === 'denied',
       landingVariant: variant, ...tracking,
     };
     try {
@@ -174,7 +175,7 @@ export default function FunnelPreview({ variant }: Props) {
               <label><span>Telegram</span><input name="telegram" minLength={5} maxLength={80} autoCapitalize="none" autoComplete="off" placeholder="Например, @anna" aria-invalid={formError?.field === 'telegram'} required /></label>
               <label className="f3-honey" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
               <label className="legal-consent"><input name="privacyConsent" type="checkbox" required /><span>Мне исполнилось 18 лет, и я соглашаюсь на обработку заявки согласно <a href="/privacy">политике конфиденциальности</a>.</span></label>
-              <AnalyticsOptIn />
+              <MetaMeasurementNotice />
               <button className="f3-primary" type="submit" disabled={submitState === 'sending'}>{submitState === 'sending' ? 'Отправляем…' : 'Получить подробности'} <b>→</b></button>
               <p className="f3-privacy">Нажимая кнопку, ты отправляешь данные Europe Agency для ответа на заявку. <a href="/privacy">Подробнее</a></p>
               {submitState === 'error' && formError && <p className="f3-error" role="alert">{formError.message}</p>}
