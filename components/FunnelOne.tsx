@@ -4,6 +4,7 @@ import { FormEvent, useMemo, useState } from 'react';
 import { focusLeadFormError, getLeadFormError, type LeadFormError } from '@/lib/form-error';
 import { hasAnalyticsConsent } from '@/lib/analytics-consent';
 import { trackMetaLead } from '@/lib/meta';
+import AnalyticsOptIn from '@/components/AnalyticsOptIn';
 
 type Props = { variant: 'f1-a' | 'f1-b' };
 type SubmitState = 'idle' | 'sending' | 'success' | 'error';
@@ -40,7 +41,6 @@ export default function FunnelOne({ variant }: Props) {
     const payload = {
       name: form.get('name'),
       age,
-      country: tracking.country,
       telegram: form.get('telegram'),
       instagram: '',
       experience: form.get('experience'),
@@ -49,7 +49,7 @@ export default function FunnelOne({ variant }: Props) {
       language: 'ru',
       adultConfirmed: privacyConsent && Number.isInteger(age) && age >= 18,
       privacyConsent,
-      analyticsConsent: hasAnalyticsConsent(),
+      analyticsConsent: form.get('analyticsConsent') === 'on' && hasAnalyticsConsent(),
       landingVariant: variant,
       ...tracking,
     };
@@ -60,9 +60,9 @@ export default function FunnelOne({ variant }: Props) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      const result = await response.json() as { ok?: boolean; leadId?: string; error?: string };
+      const result = await response.json() as { ok?: boolean; leadId?: string; duplicate?: boolean; error?: string };
       const succeeded = response.ok && result.ok;
-      if (succeeded && result.leadId) trackMetaLead(result.leadId);
+      if (succeeded && result.leadId && !result.duplicate) trackMetaLead(result.leadId);
       if (!succeeded) {
         const nextError = getLeadFormError(result.error);
         setFormError(nextError);
@@ -182,6 +182,7 @@ export default function FunnelOne({ variant }: Props) {
               <label><span>04 · Telegram</span><input name="telegram" minLength={5} maxLength={80} placeholder="Например, @anna" autoCapitalize="none" autoComplete="off" aria-invalid={formError?.field === 'telegram'} required /></label>
               <label className="f1-honey" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
               <label className="legal-consent"><input name="privacyConsent" type="checkbox" required /><span>Мне исполнилось 18 лет, и я соглашаюсь на обработку заявки согласно <a href="/privacy">политике конфиденциальности</a>.</span></label>
+              <AnalyticsOptIn />
               <button className="f1-submit" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Отправляем…' : 'Отправить заявку'} <span>→</span></button>
               <p className="f1-privacy-note">Нажимая кнопку, ты отправляешь данные Europe Agency для ответа на заявку. <a href="/privacy">Подробнее</a></p>
               {state === 'error' && formError && <p className="f1-error" role="alert">{formError.message}</p>}

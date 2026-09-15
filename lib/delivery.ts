@@ -178,6 +178,8 @@ async function deliverMeta(lead: LeadRow, payload: DeliveryPayload) {
     const error = await response.json().catch(() => null) as { error?: { code?: number } } | null;
     throw new Error(`meta_delivery_failed_${response.status}_${error?.error?.code || 'unknown'}`);
   }
+  const result = await response.json().catch(() => null) as { events_received?: number } | null;
+  if (!result || result.events_received !== 1) throw new Error('meta_delivery_not_accepted');
 }
 
 async function deliverGoogleSheets(lead: LeadRow) {

@@ -121,9 +121,10 @@ footer { border-top: 1px solid var(--line); background: #fff; }
 .legalNav { margin-top: 54px; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; border-top: 1px solid var(--line); }
 .legalNav a { color: var(--ink); font-size: 13px; font-weight: 750; }
 .privacyPage .draftNotice { padding: 18px; border-left: 4px solid var(--violet); background: #efecff; color: #514b5c; }
-.legal-consent { grid-column: 1 / -1; display: flex !important; align-items: flex-start; gap: 9px; margin: 2px 0 !important; color: var(--muted, #6b6573); font-size: 8px; line-height: 1.45; }
+.legal-consent { grid-column: 1 / -1; display: flex !important; align-items: flex-start; gap: 9px; margin: 2px 0 !important; color: var(--muted, #6b6573); font-size: 14px; line-height: 1.5; }
 .legal-consent > input { flex: 0 0 16px; width: 16px !important; height: 16px !important; margin: 1px 0 0; padding: 0 !important; accent-color: var(--accent, #6f46df); }
 .legal-consent > span { display: inline !important; margin: 0 !important; color: inherit !important; font: inherit !important; letter-spacing: 0 !important; text-transform: none !important; }
+.analytics-opt-in { padding-top: 10px; border-top: 1px solid var(--line, #ddd); }
 .legal-consent a, .legal-links a { text-decoration: underline; text-underline-offset: 2px; }
 .legal-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
 @media (max-width: 820px) {

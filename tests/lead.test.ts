@@ -30,6 +30,12 @@ test('accepts a valid adult lead from an allowed country', () => {
   }
 });
 
+test('analytics permission is optional and defaults to off', () => {
+  const result = validateLead({ ...valid, analyticsConsent: undefined });
+  assert.equal(result.ok, true);
+  if (result.ok) assert.equal(result.data.analyticsConsent, false);
+});
+
 test('rejects unsupported geographies and invalid fields precisely', () => {
   assert.deepEqual(validateLead({ ...valid, country: 'RU' }), { ok: false, error: 'unsupported_country' });
   assert.deepEqual(validateLead({ ...valid, age: 17 }), { ok: false, error: 'invalid_age' });

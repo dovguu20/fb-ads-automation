@@ -14,10 +14,16 @@ export default function MetaPixel() {
     const load = () => {
       if (!active || !hasAnalyticsConsent()) return;
       if (!window.fbq) {
+        type PixelQueue = ((...args: unknown[]) => void) & {
+          callMethod?: (...args: unknown[]) => void;
+          queue: unknown[][];
+          loaded: boolean;
+          version: string;
+        };
         const fbq = function (...args: unknown[]) {
           if (fbq.callMethod) fbq.callMethod(...args);
           else fbq.queue.push(args);
-        } as typeof window.fbq & { callMethod?: (...args: unknown[]) => void; queue: unknown[][]; loaded: boolean; version: string };
+        } as PixelQueue;
         fbq.queue = [];
         fbq.loaded = true;
         fbq.version = '2.0';
@@ -26,8 +32,8 @@ export default function MetaPixel() {
         script.async = true;
         script.src = 'https://connect.facebook.net/en_US/fbevents.js';
         document.head.appendChild(script);
-        window.fbq('init', META_PIXEL_ID);
-        window.fbq('track', 'PageView');
+        fbq('init', META_PIXEL_ID);
+        fbq('track', 'PageView');
       }
       trackMetaViewContent(window.location.pathname.split('/').filter(Boolean).pop() || 'home');
     };

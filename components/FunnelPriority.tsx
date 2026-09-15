@@ -4,6 +4,7 @@ import { FormEvent, useMemo, useState } from 'react';
 import { focusLeadFormError, getLeadFormError, type LeadFormError } from '@/lib/form-error';
 import { hasAnalyticsConsent } from '@/lib/analytics-consent';
 import { trackMetaLead } from '@/lib/meta';
+import AnalyticsOptIn from '@/components/AnalyticsOptIn';
 
 type Props = { variant: 'f4-a' | 'f4-b' };
 type SubmitState = 'idle' | 'sending' | 'success' | 'error';
@@ -35,17 +36,17 @@ export default function FunnelPriority({ variant }: Props) {
     const age = Number(form.get('age'));
     const privacyConsent = form.get('privacyConsent') === 'on';
     const payload = {
-      name: form.get('name'), age, country: tracking.country,
+      name: form.get('name'), age,
       telegram: form.get('telegram'), instagram: '', experience: form.get('experience'),
       message: 'Короткий лендинг F4', website: form.get('website'), language: 'ru',
       adultConfirmed: privacyConsent && Number.isInteger(age) && age >= 18,
-      privacyConsent, analyticsConsent: hasAnalyticsConsent(), landingVariant: variant, ...tracking,
+      privacyConsent, analyticsConsent: form.get('analyticsConsent') === 'on' && hasAnalyticsConsent(), landingVariant: variant, ...tracking,
     };
     try {
       const response = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      const result = await response.json() as { ok?: boolean; leadId?: string; error?: string };
+      const result = await response.json() as { ok?: boolean; leadId?: string; duplicate?: boolean; error?: string };
       const succeeded = response.ok && result.ok;
-      if (succeeded && result.leadId) trackMetaLead(result.leadId);
+      if (succeeded && result.leadId && !result.duplicate) trackMetaLead(result.leadId);
       if (!succeeded) {
         const nextError = getLeadFormError(result.error);
         setFormError(nextError);
@@ -96,6 +97,7 @@ export default function FunnelPriority({ variant }: Props) {
               <label><span>Telegram</span><input name="telegram" minLength={5} maxLength={80} autoCapitalize="none" autoComplete="off" placeholder="Например, @anna" aria-invalid={formError?.field === 'telegram'} required /></label>
               <label className="f4-honey" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
               <label className="legal-consent"><input name="privacyConsent" type="checkbox" required /><span>Мне исполнилось 18 лет, и я соглашаюсь на обработку заявки согласно <a href="/privacy">политике конфиденциальности</a>.</span></label>
+              <AnalyticsOptIn />
               <button type="submit" disabled={submitState === 'sending'}>{submitState === 'sending' ? 'Отправляем…' : 'Получить подробности'} <b>→</b></button>
               <p className="f4-privacy">Нажимая кнопку, ты отправляешь данные Europe Agency для ответа на заявку. <a href="/privacy">Подробнее</a></p>
               {submitState === 'error' && formError && <p className="f4-error" role="alert">{formError.message}</p>}
