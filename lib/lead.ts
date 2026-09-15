@@ -51,8 +51,8 @@ function clean(value: unknown, max: number) {
   return typeof value === 'string' ? value.trim().replace(/\s+/g, ' ').slice(0, max) : '';
 }
 
-function cleanTracking(value: unknown) {
-  const normalized = clean(value, 160);
+function cleanTracking(value: unknown, max = 160) {
+  const normalized = clean(value, max);
   return normalized || null;
 }
 
@@ -105,7 +105,9 @@ export function validateLead(input: LeadInput): { ok: true; data: ValidLead } | 
       utmCampaign: cleanTracking(input.utmCampaign),
       utmContent: cleanTracking(input.utmContent),
       utmTerm: cleanTracking(input.utmTerm),
-      fbclid: cleanTracking(input.fbclid),
+      // Meta click IDs may exceed the UTM field limit; truncation makes fbc
+      // unusable for matching the website Lead to the original ad click.
+      fbclid: cleanTracking(input.fbclid, 2048),
       landingVariant: clean(input.landingVariant, 40) || 'foundation-v1',
     },
   };

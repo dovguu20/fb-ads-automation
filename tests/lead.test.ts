@@ -45,6 +45,16 @@ test('explicit measurement refusal is carried to the server', () => {
   if (result.ok) assert.equal(result.data.metaMeasurementOptOut, true);
 });
 
+test('preserves long Meta click IDs while bounding ordinary UTM fields', () => {
+  const clickId = 'IwAR' + 'a'.repeat(252);
+  const result = validateLead({ ...valid, fbclid: clickId, utmCampaign: 'x'.repeat(256) });
+  assert.equal(result.ok, true);
+  if (result.ok) {
+    assert.equal(result.data.fbclid, clickId);
+    assert.equal(result.data.utmCampaign?.length, 160);
+  }
+});
+
 test('rejects unsupported geographies and invalid fields precisely', () => {
   assert.deepEqual(validateLead({ ...valid, country: 'RU' }), { ok: false, error: 'unsupported_country' });
   assert.deepEqual(validateLead({ ...valid, age: 17 }), { ok: false, error: 'invalid_age' });
