@@ -25,7 +25,7 @@ type LeadRow = {
 
 type DeliveryPayload = {
   sourceUrl?: string;
-  metaBasis?: 'consent' | 'ua_interest' | 'none';
+  metaBasis?: 'consent' | 'ua_interest' | 'ua_ad_click' | 'none';
   fbp?: string | null;
   fbc?: string | null;
   telegramDeliveredRecipientKeys?: string[];

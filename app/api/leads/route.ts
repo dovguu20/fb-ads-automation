@@ -54,7 +54,18 @@ export async function POST(request: Request) {
 
   const lead = validation.data;
   const requestCountry = (request as Request & { cf?: { country?: string } }).cf?.country;
-  const metaBasis = metaMeasurementBasis(requestCountry, lead.analyticsConsent, lead.metaMeasurementOptOut);
+  const metaBasis = metaMeasurementBasis(
+    requestCountry,
+    lead.analyticsConsent,
+    lead.metaMeasurementOptOut,
+    {
+      country: lead.country,
+      utmSource: lead.utmSource,
+      utmMedium: lead.utmMedium,
+      utmCampaign: lead.utmCampaign,
+      fbclid: lead.fbclid,
+    },
+  );
   const duplicateSince = new Date(now.getTime() - 6 * 60 * 60 * 1000).toISOString();
   const duplicate = await db.prepare(
     'SELECT id FROM leads WHERE telegram = ? AND created_at >= ? LIMIT 1',
