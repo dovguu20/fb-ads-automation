@@ -14,7 +14,6 @@ const errors: Record<string, LeadFormError> = {
   invalid_instagram: { message: 'Instagram указан неверно. Удали ссылку и оставь только username.' },
   privacy_consent_required: { field: 'privacyConsent', message: 'Чтобы отправить заявку, подтверди обработку данных.' },
   unsupported_country: { message: 'Эта страна пока не поддерживается. Открой ссылку из объявления ещё раз.' },
-  rate_limited: { message: 'Слишком много попыток. Подожди 10 минут и попробуй ещё раз.' },
   spam_detected: { message: 'Не удалось отправить заявку. Обнови страницу и попробуй ещё раз.' },
   invalid_json: { message: 'Не удалось прочитать заявку. Обнови страницу и попробуй ещё раз.' },
   payload_too_large: { message: 'Заявка слишком большая. Сократи текст и попробуй ещё раз.' },

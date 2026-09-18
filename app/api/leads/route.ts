@@ -44,15 +44,22 @@ export async function POST(request: Request) {
   const now = new Date();
   const nowIso = now.toISOString();
 
+  const lead = validation.data;
+  // Mobile carriers put many people behind one public IP, so a busy address is
+  // flagged for the manager in the lead comment instead of rejecting a real applicant.
+  let message = lead.message;
   if (ipHash) {
     const since = new Date(now.getTime() - TEN_MINUTES).toISOString();
     const recent = await db.prepare(
       'SELECT COUNT(*) AS count FROM leads WHERE ip_hash = ? AND created_at >= ?',
     ).bind(ipHash, since).first<{ count: number }>();
-    if ((recent?.count || 0) >= 3) return json({ ok: false, error: 'rate_limited' }, 429);
+    const count = recent?.count || 0;
+    if (count >= 3) {
+      message = [message, `⚠️ ${count + 1}-я заявка с одного интернет-адреса за 10 минут, проверь на спам`]
+        .filter(Boolean).join(' | ').slice(0, 600);
+    }
   }
 
-  const lead = validation.data;
   const requestCountry = (request as Request & { cf?: { country?: string } }).cf?.country;
   const metaBasis = metaMeasurementBasis(
     requestCountry,
@@ -89,7 +96,7 @@ export async function POST(request: Request) {
     0, 0
   )`).bind(
     id, nowIso, nowIso, lead.name, lead.age, lead.country, lead.telegram,
-    lead.instagram, lead.experience, lead.message, lead.language, nowIso,
+    lead.instagram, lead.experience, message, lead.language, nowIso,
     lead.analyticsConsent ? 1 : 0, ipHash, userAgent, lead.utmSource,
     lead.utmMedium, lead.utmCampaign, lead.utmContent, lead.utmTerm,
     lead.fbclid, lead.landingVariant,

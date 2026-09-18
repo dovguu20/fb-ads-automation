@@ -31,9 +31,10 @@ const options = {
     ['no', 'Нет, не смогу выделять время'],
   ],
   priority: [
-    ['income', 'Доход и возможность расти'],
-    ['support', 'Поддержка команды'],
-    ['flexibility', 'Гибкий онлайн-формат'],
+    ['income', 'Высокий доход и возможность расти'],
+    ['anonymity', 'Анонимность и безопасность'],
+    ['support', 'Поддержка команды 24/7'],
+    ['flexibility', 'Гибкий график'],
   ],
 } as const;
 
@@ -133,10 +134,13 @@ export default function FunnelQuiz({ variant }: Props) {
       <section className="f2-shell">
         <aside className="f2-side">
           <p>ЗАЙМЁТ МЕНЬШЕ МИНУТЫ</p>
-          <h1>Подойдёт ли тебе<br /><em>работа на Онлике?</em></h1>
+          <h1>Ищем моделей<br />для <em>Онлифанс</em></h1>
+          <p className="f2-salary"><span>З/П от <b>3000$</b> до <b>10000$</b></span><small>в месяц и больше</small></p>
           <div className="f2-side-proof">
             <span><strong>6 лет</strong> опыта</span>
             <span><strong>200+</strong> моделей</span>
+            <span><strong>24/7</strong> поддержка</span>
+            <span><strong>100%</strong> анонимность</span>
           </div>
         </aside>
 
@@ -182,7 +186,7 @@ export default function FunnelQuiz({ variant }: Props) {
                   ? 'Оставь заявку — менеджер уточнит детали'
                   : 'Похоже, формат может тебе подойти'}</h2>
                 {!tracking.classicResult && hasFitConcern && <p className="f2-hint">Расскажем об условиях и вместе разберёмся, подходит ли тебе такой формат.</p>}
-                <div className="f2-result"><span>от $1 000 до $5 000 в месяц</span><small>выплаты моделей · рекорд $25 600 за месяц</small></div>
+                <div className="f2-result"><span>от 3000$ до 10000$ в месяц и больше</span><small>выплаты моделей · самая большая ЗП нашей модели 27 000$+</small></div>
                 <form method="post" action="/api/leads" onSubmit={submit} onChange={() => { if (formError) { setFormError(null); setSubmitState('idle'); } }}>
                   <label><span>Имя</span><input name="name" minLength={2} maxLength={80} autoComplete="name" placeholder="Как к тебе обращаться?" aria-invalid={formError?.field === 'name'} required /></label>
                   <label><span>Возраст</span><input name="age" type="number" inputMode="numeric" min="18" max="99" placeholder="Твой возраст" aria-invalid={formError?.field === 'age'} required /></label>

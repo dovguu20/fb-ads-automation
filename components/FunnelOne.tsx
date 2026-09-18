@@ -87,9 +87,10 @@ export default function FunnelOne({ variant }: Props) {
 
       <section className="f1-hero" id="top">
         <div className="f1-hero-copy">
-          <p className="f1-kicker">РАБОТА НА ОНЛИКЕ · EUROPE</p>
-          <h1>Создавай.<br />Развивайся.<br /><em>Зарабатывай.</em></h1>
-          <p className="f1-lead">Раз в месяц ты создаёшь фото и видео по готовому контент-плану для работы на Онлике. Достаточно обычного смартфона, а всему процессу мы обучаем с нуля.</p>
+          <p className="f1-kicker">EUROPE AGENCY · РАБОТА ОНЛАЙН · 18+</p>
+          <h1>Ищем моделей<br />для <em>Онлифанс</em></h1>
+          <p className="f1-salary"><span>З/П от <b>3000$</b> до <b>10000$</b></span><small>в месяц и больше</small></p>
+          <p className="f1-lead">Раз в месяц снимаешь фото и видео по готовому контент-плану. Достаточно смартфона, опыт не нужен: обучаем с нуля. Полная анонимность и поддержка 24/7.</p>
           <a className="f1-main-cta" href="#apply"><span>Оставить заявку</span><b>↗</b></a>
           <div className="f1-micro"><span>4 коротких вопроса</span><i /><span>ответ в Telegram</span></div>
         </div>
@@ -115,8 +116,8 @@ export default function FunnelOne({ variant }: Props) {
       <section className="f1-proof" aria-label="Опыт Europe Agency">
         <article><strong>6 лет</strong><span>работаем с моделями</span></article>
         <article><strong>200+</strong><span>моделей по всему миру</span></article>
-        <article><strong>от $1 000 до $5 000</strong><span>выплаты моделей в месяц</span></article>
-        <article><strong>$25 600</strong><span>рекордный результат за месяц</span></article>
+        <article><strong>10 000$</strong><span>выплаты в месяц: от 3000$ до 10 000$ и больше</span></article>
+        <article><strong>27 000$+</strong><span>самая большая ЗП нашей модели за месяц</span></article>
       </section>
 
       <section className="f1-fit">
@@ -131,10 +132,11 @@ export default function FunnelOne({ variant }: Props) {
       </section>
 
       <section className="f1-benefits" aria-label="Преимущества">
-        <article><span>01</span><h2>Смартфона достаточно</h2><p>Для старта не нужна профессиональная камера или дорогая техника.</p></article>
-        <article><span>02</span><h2>Обучаем с нуля</h2><p>Опыт не обязателен. Покажем процесс и дадим понятные примеры.</p></article>
-        <article><span>03</span><h2>Процент и аванс</h2><p>Доход строится на процентной модели. После первых двух недель доступен аванс.</p></article>
-        <article><span>04</span><h2>Менеджер на связи</h2><p>Условия, задачи и следующие шаги обсудишь лично в Telegram.</p></article>
+        <article><span>01</span><h2>Высокий доход</h2><p>От 3000$ до 10000$ в месяц и больше. Процентная модель, аванс после первых двух недель.</p></article>
+        <article><span>02</span><h2>Гибкий график</h2><p>Работай когда удобно, из любой точки мира. Одна плановая съёмка в месяц.</p></article>
+        <article><span>03</span><h2>Поддержка 24/7</h2><p>Личный менеджер на связи и помощь на каждом этапе.</p></article>
+        <article><span>04</span><h2>Полная анонимность</h2><p>Твоя безопасность — наш приоритет. Менеджер подробно объяснит, как это устроено.</p></article>
+        <article><span>05</span><h2>Профессиональное продвижение</h2><p>Поможем тебе расти и зарабатывать больше.</p></article>
       </section>
 
       <section className="f1-support">
@@ -164,8 +166,8 @@ export default function FunnelOne({ variant }: Props) {
       <section className="f1-apply" id="apply">
         <div className="f1-form-heading">
           <p className="f1-kicker">ПЕРВЫЙ ШАГ</p>
-          <h2>Расскажи немного<br />о себе</h2>
-          <p>Оставляй заявку, если тебе подходит съёмка контента раз в месяц и ты готова регулярно быть на связи с менеджером.</p>
+          <h2>Стань частью<br />успешной команды</h2>
+          <p>Оставляй заявку, если тебе 18+ и подходит одна съёмка в месяц. Менеджер напишет в Telegram, расскажет все условия и ответит на вопросы.</p>
         </div>
 
         <div className="f1-form-card">

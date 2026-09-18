@@ -13,8 +13,8 @@ import './apply-first.css';
 import './mobile-preview.css';
 
 export const metadata: Metadata = {
-  title: 'Europe Agency — создание контента',
-  description: 'Онлайн-сотрудничество в сфере создания фото- и видеоконтента.',
+  title: 'Europe Agency — ищем моделей для Онлифанс',
+  description: 'З/П от 3000$ до 10000$ в месяц и больше. Гибкий график, поддержка 24/7, полная анонимность.',
   robots: { index: false, follow: false },
 };
 

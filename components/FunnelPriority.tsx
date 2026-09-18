@@ -66,21 +66,23 @@ export default function FunnelPriority({ variant }: Props) {
       </header>
 
       <section className="f4-hero" id="top">
-        <p>СОЗДАНИЕ ФОТО И ВИДЕОКОНТЕНТА</p>
-        <h1>Создавай контент.<br /><em>Зарабатывай.</em></h1>
-        <p className="f4-lead">Работа на Онлике без сложного старта: один раз в месяц снимаешь контент по готовому плану. Достаточно обычного смартфона, опыт не нужен.</p>
+        <p>EUROPE AGENCY · РАБОТА ОНЛАЙН · 18+</p>
+        <h1>Ищем моделей<br />для <em>Онлифанс</em></h1>
+        <p className="f4-lead">Раз в месяц снимаешь фото и видео по готовому плану. Достаточно смартфона, опыт не нужен. Полная анонимность и поддержка 24/7.</p>
         <a className="f4-main-cta" href="#apply">Узнать подробности <b>↓</b></a>
         <div className="f4-trust"><span><strong>6 лет</strong> опыта</span><i /><span><strong>200+</strong> моделей</span></div>
       </section>
 
       <section className="f4-pay">
-        <small>ВЫПЛАТЫ МОДЕЛЕЙ В МЕСЯЦ</small><strong>от $1 000<br />до $5 000</strong><p>Рекордный результат за месяц: <b>$25 600</b></p>
+        <small>З/П МОДЕЛЕЙ В МЕСЯЦ</small><strong>от 3000$<br />до 10000$</strong><p>и больше. Самая большая ЗП нашей модели: <b>27 000$+</b></p>
       </section>
 
       <section className="f4-info" aria-label="Главные условия">
-        <article><span>01</span><div><small>ЧТО НУЖНО ДЕЛАТЬ</small><h2>Контент один раз в месяц</h2><p>Получаешь понятный план, снимаешь фото и видео на смартфон, передаёшь материал менеджеру.</p></div></article>
-        <article><span>02</span><div><small>КАК НАЧАТЬ</small><h2>Обучаем с нуля</h2><p>Опыт и профессиональная камера не нужны. Команда объясняет процесс и остаётся на связи.</p></div></article>
-        <article><span>03</span><div><small>ОПЛАТА И ПОДДЕРЖКА</small><h2>Процент и аванс</h2><p>После двух недель доступен аванс. Также предоставляем психолога, диетолога, английский, фитнес-тренера и апартаменты для съёмок.</p></div></article>
+        <article><span>01</span><div><small>ВЫСОКИЙ ДОХОД</small><h2>От 3000$ до 10000$</h2><p>В месяц и больше. Процентная модель и аванс после первых двух недель.</p></div></article>
+        <article><span>02</span><div><small>ГИБКИЙ ГРАФИК</small><h2>Работай когда удобно</h2><p>Из любой точки мира. Одна съёмка в месяц по готовому плану, достаточно смартфона.</p></div></article>
+        <article><span>03</span><div><small>ПОДДЕРЖКА 24/7</small><h2>Менеджер всегда на связи</h2><p>Помощь на каждом этапе. Обучаем с нуля, опыт не нужен.</p></div></article>
+        <article><span>04</span><div><small>ПОЛНАЯ АНОНИМНОСТЬ</small><h2>Твоя безопасность — наш приоритет</h2><p>Менеджер подробно объяснит, как это устроено.</p></div></article>
+        <article><span>05</span><div><small>ПРОФЕССИОНАЛЬНОЕ ПРОДВИЖЕНИЕ</small><h2>Поможем расти и зарабатывать больше</h2><p>А ещё психолог, диетолог, английский, фитнес-тренер и апартаменты для съёмок.</p></div></article>
       </section>
 
       <a className="f4-repeat-cta" href="#apply">Мне подходит <b>→</b></a>
@@ -90,7 +92,7 @@ export default function FunnelPriority({ variant }: Props) {
           <div className="f4-success" role="status"><span>✓</span><small>ЗАЯВКА ПРИНЯТА</small><h2>Напиши нам<br />в Telegram</h2><p>Менеджер расскажет остальные детали лично.</p><a href="https://t.me/Agency_EU" target="_blank" rel="noreferrer">Открыть Telegram <b>↗</b></a></div>
         ) : (
           <>
-            <div className="f4-form-copy"><small>КОРОТКАЯ ЗАЯВКА</small><h2>Узнай все детали<br />в Telegram</h2><p>Заполни четыре поля. Менеджер лично ответит и объяснит условия сотрудничества.</p></div>
+            <div className="f4-form-copy"><small>КОРОТКАЯ ЗАЯВКА</small><h2>Стань частью<br />успешной команды</h2><p>Заполни четыре поля. Менеджер напишет в Telegram и расскажет все условия.</p></div>
             <form method="post" action="/api/leads" onSubmit={submit} onChange={() => { if (formError) { setFormError(null); setSubmitState('idle'); } }}>
               <label><span>Имя</span><input name="name" minLength={2} maxLength={80} autoComplete="name" placeholder="Как к тебе обращаться?" aria-invalid={formError?.field === 'name'} required /></label>
               <label><span>Возраст</span><input name="age" type="number" min="18" max="99" inputMode="numeric" placeholder="Твой возраст" aria-invalid={formError?.field === 'age'} required /></label>

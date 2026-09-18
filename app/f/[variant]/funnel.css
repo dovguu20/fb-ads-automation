@@ -22,6 +22,9 @@ body { margin: 0; }
 .f1-hero h1 em { color: var(--f1-accent); font-weight: 400; }
 .f1-glass .f1-hero h1 em { background: linear-gradient(90deg,#e4a8ff,#78e8f4); background-clip: text; -webkit-background-clip: text; color: transparent; font-style: normal; font-weight: 760; }
 .f1-lead { max-width: 580px; margin: 30px 0 0; color: var(--f1-muted); font-size: 16px; line-height: 1.7; }
+.f1-salary { margin: 28px 0 0; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 14px 20px; border: 2px solid var(--f1-accent); border-radius: 18px; font-size: clamp(24px, 2.6vw, 34px); font-weight: 800; letter-spacing: -.02em; }
+.f1-salary b { color: var(--f1-accent); }
+.f1-salary small { color: var(--f1-muted); font-size: 14px; font-weight: 600; letter-spacing: 0; }
 .f1-main-cta { width: min(240px,100%); height: 58px; margin-top: 32px; padding: 0 9px 0 22px; display: flex; align-items: center; justify-content: space-between; border-radius: 100px; background: var(--f1-ink); color: var(--f1-bg); font-size: 12px; font-weight: 800; box-shadow: 0 18px 50px rgba(44,28,34,.16); }
 .f1-glass .f1-main-cta { background: #fff; color: #101119; }
 .f1-main-cta b { width: 41px; height: 41px; display: grid; place-items: center; border-radius: 50%; background: var(--f1-pop); color: #17151b; font-size: 17px; transition: transform .25s; }
@@ -49,7 +52,7 @@ body { margin: 0; }
 .f1-fit-copy p { max-width: 480px; margin: 0; color: var(--f1-muted); font-size: 14px; line-height: 1.75; }
 .f1-plan { margin-top: 50px; min-height: 86px; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; border: 1px solid color-mix(in srgb,var(--f1-ink) 13%,transparent); border-radius: 22px; background: color-mix(in srgb,var(--f1-card) 86%,transparent); backdrop-filter: blur(18px); }
 .f1-plan span { font-size: 11px; font-weight: 850; text-transform: uppercase; letter-spacing: .07em; }.f1-plan i { color: var(--f1-accent); font-size: 20px; font-style: normal; }
-.f1-benefits { padding: 14px 0 100px; display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+.f1-benefits { padding: 14px 0 100px; display: grid; grid-template-columns: repeat(5,1fr); gap: 14px; }
 .f1-benefits article { min-height: 245px; padding: 25px; border: 1px solid color-mix(in srgb,var(--f1-ink) 13%,transparent); border-radius: 25px; background: color-mix(in srgb,var(--f1-card) 90%,transparent); backdrop-filter: blur(16px); }
 .f1-benefits article > span { color: var(--f1-accent); font-size: 9px; font-weight: 900; letter-spacing: .12em; }
 .f1-benefits h2 { margin: 78px 0 10px; font-size: 21px; letter-spacing: -.035em; }

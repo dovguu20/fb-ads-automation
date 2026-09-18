@@ -67,14 +67,16 @@ export default function FunnelApplyFirst({ variant }: Props) {
 
       <section className="f5-first">
         <div className="f5-copy">
-          <p>ОНЛАЙН-СОТРУДНИЧЕСТВО</p>
-          <h1>Зарабатывай<br />на Онлике,<br /><em>создавая контент.</em></h1>
+          <p>EUROPE AGENCY · РАБОТА ОНЛАЙН · 18+</p>
+          <h1>Ищем моделей<br />для <em>Онлифанс</em></h1>
+          <div className="f5-income"><small>З/П МОДЕЛЕЙ</small><strong>от 3000$ до 10000$ в месяц</strong><span>и больше · самая большая ЗП нашей модели 27 000$+</span></div>
           <div className="f5-summary">
-            <span><i>01</i><b>Съёмка раз в месяц</b></span>
-            <span><i>02</i><b>Смартфона достаточно</b></span>
-            <span><i>03</i><b>Обучение с нуля</b></span>
+            <span><i>01</i><b>Высокий доход</b></span>
+            <span><i>02</i><b>Гибкий график: одна съёмка в месяц</b></span>
+            <span><i>03</i><b>Поддержка 24/7</b></span>
+            <span><i>04</i><b>Полная анонимность</b></span>
+            <span><i>05</i><b>Профессиональное продвижение</b></span>
           </div>
-          <div className="f5-income"><small>ВЫПЛАТЫ МОДЕЛЕЙ</small><strong>от $1 000 до $5 000 в месяц</strong><span>рекорд $25 600 за месяц</span></div>
           <a className="f5-hero-cta" href="#conditions">Посмотреть все условия <b>↓</b></a>
         </div>
 
@@ -82,7 +84,7 @@ export default function FunnelApplyFirst({ variant }: Props) {
           <small>ВСЁ ДЛЯ КОМФОРТНОГО СТАРТА</small>
           <h2>Поддержка<br />Europe Agency</h2>
           <div>
-            <span><i>01</i><b>Личный менеджер</b></span>
+            <span><i>01</i><b>Личный менеджер 24/7</b></span>
             <span><i>02</i><b>Психолог и диетолог</b></span>
             <span><i>03</i><b>Английский и фитнес-тренер</b></span>
             <span><i>04</i><b>Апартаменты для съёмок</b></span>
@@ -111,7 +113,7 @@ export default function FunnelApplyFirst({ variant }: Props) {
             <div className="f5-success" role="status"><span>✓</span><small>ЗАЯВКА ПРИНЯТА</small><h2>Напиши нам<br />в Telegram</h2><p>Менеджер лично расскажет детали.</p><a href="https://t.me/Agency_EU" target="_blank" rel="noreferrer">Открыть Telegram <b>↗</b></a></div>
           ) : (
             <>
-              <div className="f5-form-title"><small>ТЕПЕРЬ МОЖНО ПОЗНАКОМИТЬСЯ</small><h2>Оставь заявку</h2><p>Менеджер ответит в Telegram и объяснит остальные детали.</p></div>
+              <div className="f5-form-title"><small>ТЕПЕРЬ МОЖНО ПОЗНАКОМИТЬСЯ</small><h2>Стань частью успешной команды</h2><p>Менеджер ответит в Telegram и объяснит остальные детали.</p></div>
               <form method="post" action="/api/leads" onSubmit={submit} onChange={() => { if (formError) { setFormError(null); setSubmitState('idle'); } }}>
                 <label><span>Имя</span><input name="name" minLength={2} maxLength={80} autoComplete="name" placeholder="Как к тебе обращаться?" aria-invalid={formError?.field === 'name'} required /></label>
                 <label><span>Возраст</span><input name="age" type="number" min="18" max="99" inputMode="numeric" placeholder="Твой возраст" aria-invalid={formError?.field === 'age'} required /></label>

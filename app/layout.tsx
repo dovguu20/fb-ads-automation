@@ -7,17 +7,17 @@ const manrope = Manrope({ variable: '--font-manrope', subsets: ['latin', 'cyrill
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://models.voltquay.com'),
-  title: 'Europe Agency — работа на Онлике',
+  title: 'Europe Agency — ищем моделей для Онлифанс',
   description: 'Онлайн-сотрудничество в сфере создания фото- и видеоконтента с обучением и поддержкой команды.',
   robots: { index: false, follow: false },
   openGraph: {
-    title: 'Europe Agency — работа на Онлике',
+    title: 'Europe Agency — ищем моделей для Онлифанс',
     description: 'Создание фото- и видеоконтента с обучением и поддержкой Europe Agency.',
     type: 'website',
   },
   twitter: {
     card: 'summary',
-    title: 'Europe Agency — работа на Онлике',
+    title: 'Europe Agency — ищем моделей для Онлифанс',
     description: 'Создание фото- и видеоконтента с обучением и поддержкой Europe Agency.',
   },
 };

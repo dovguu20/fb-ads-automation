@@ -8,18 +8,22 @@ import MetaMeasurementNotice from '@/components/MetaMeasurementNotice';
 
 type Props = { variant: 'f3-a' | 'f3-b' };
 type SubmitState = 'idle' | 'sending' | 'success' | 'error';
-type Topic = 'work' | 'income' | 'experience' | 'support';
+type Topic = 'work' | 'income' | 'anonymity' | 'experience' | 'support';
 
 const allowedGeo = new Set(['UA', 'MD', 'RO', 'PL', 'CZ', 'SK', 'HU', 'BG', 'LT', 'LV', 'EE', 'DE', 'AT', 'NL', 'BE', 'FR', 'ES', 'PT', 'IT', 'IE', 'DK', 'SE', 'FI', 'NO', 'IS', 'HR', 'SI', 'GR', 'CY', 'MT', 'LU', 'CH', 'GB']);
 
 const topicCopy: Record<Topic, { question: string; answer: React.ReactNode }> = {
   work: {
     question: 'Что именно нужно делать?',
-    answer: <>Ты создаёшь фото и видео по готовому контент-плану <strong>один раз в месяц</strong>. Достаточно обычного смартфона.</>,
+    answer: <>Ты создаёшь фото и видео по готовому контент-плану <strong>один раз в месяц</strong>. Достаточно обычного смартфона. Работаешь когда удобно, из любой точки мира.</>,
   },
   income: {
     question: 'Какая оплата?',
-    answer: <>Оплата процентная. Выплаты моделей составляют <strong>от $1 000 до $5 000 в месяц</strong>. Рекордный результат в агентстве: <strong>$25 600 за месяц</strong>. После двух недель доступен аванс.</>,
+    answer: <>Оплата процентная. Выплаты моделей: <strong>от 3000$ до 10000$ в месяц и больше</strong>. Самая большая ЗП нашей модели: <strong>27 000$+ за месяц</strong>. После двух недель доступен аванс.</>,
+  },
+  anonymity: {
+    question: 'А это анонимно?',
+    answer: <>Да, <strong>полная анонимность</strong>. Твоя безопасность — наш приоритет. Менеджер подробно объяснит, как это устроено, ещё до начала работы.</>,
   },
   experience: {
     question: 'А если у меня нет опыта?',
@@ -27,7 +31,7 @@ const topicCopy: Record<Topic, { question: string; answer: React.ReactNode }> = 
   },
   support: {
     question: 'Что даёт агентство?',
-    answer: <>Каждой модели доступны психолог, диетолог, преподаватель английского и фитнес-тренер. Для съёмок оплачиваем апартаменты.</>,
+    answer: <><strong>Поддержка 24/7</strong>: личный менеджер всегда на связи. Профессиональное продвижение, чтобы ты росла и зарабатывала больше. А ещё психолог, диетолог, английский, фитнес-тренер и апартаменты для съёмок.</>,
   },
 };
 
@@ -56,10 +60,10 @@ export default function FunnelPreview({ variant }: Props) {
 
   const nextTopic = answeredTopics.length === 0
     ? null
-    : ([answeredTopics[0] === 'work' ? 'income' : 'work', 'experience', 'support'] as Topic[])
+    : ([answeredTopics[0] === 'work' ? 'income' : 'work', 'anonymity', 'experience', 'support'] as Topic[])
       .find((topic) => !answeredTopics.includes(topic));
   const secondRoundTopics: Topic[] = answeredTopics.length === 1
-    ? [answeredTopics[0] === 'work' ? 'income' : 'work', 'experience']
+    ? [answeredTopics[0] === 'work' ? 'income' : 'work', 'anonymity']
     : [];
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -121,7 +125,7 @@ export default function FunnelPreview({ variant }: Props) {
           <div className="f3-chat" aria-live="polite">
             <div className="f3-date">СЕГОДНЯ</div>
             <div className="f3-message f3-in">
-              Привет! Я коротко покажу, как устроена работа на Онлике с Europe Agency. Без длинной вакансии и лишних вопросов.
+              Привет! Мы ищем моделей для <strong>Онлифанс</strong>. З/П <strong>от 3000$ до 10000$ в месяц</strong> и больше. Коротко покажу, как всё устроено в Europe Agency.
               <time>сейчас</time>
             </div>
 
@@ -166,7 +170,7 @@ export default function FunnelPreview({ variant }: Props) {
           <div className="f3-form-wrap f3-enter">
             <button className="f3-form-back" type="button" onClick={() => setStep(1)}>← Вернуться в диалог</button>
             <small>ПОСЛЕДНИЙ ШАГ</small>
-            <h1>Расскажи немного<br />о себе</h1>
+            <h1>Стань частью<br />успешной команды</h1>
             <p>Четыре поля. Менеджер свяжется с тобой в Telegram.</p>
             <form method="post" action="/api/leads" onSubmit={submit} onChange={() => { if (formError) { setFormError(null); setSubmitState('idle'); } }}>
               <label><span>Имя</span><input name="name" minLength={2} maxLength={80} autoComplete="name" placeholder="Как к тебе обращаться?" aria-invalid={formError?.field === 'name'} required /></label>
