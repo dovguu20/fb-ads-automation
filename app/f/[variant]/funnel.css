@@ -110,4 +110,6 @@ body { margin: 0; }
 .f1-glass .ambient-b{background:radial-gradient(circle,#ff8bc3 0%,rgba(255,47,146,.26) 38%,transparent 72%)}
 .f1-glass .f1-kicker{color:#ff8bc3}
 .f1-glass .f1-hero h1 em{background:linear-gradient(90deg,#ffb4d5,#ff3a98);background-clip:text;-webkit-background-clip:text;color:transparent}
+.f1-glass .sphere-one{background:radial-gradient(circle at 35% 30%,#ffd1e5,#ff2f92 45%,transparent 69%)}
+.f1-glass .sphere-two{background:radial-gradient(circle at 60% 35%,#ff9bc8,#b7115a 45%,transparent 69%)}
 .f1-glass .f1-submit{background:linear-gradient(100deg,#ff167b,#ff62ad);color:#fff}
