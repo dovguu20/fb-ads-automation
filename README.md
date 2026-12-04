@@ -34,6 +34,8 @@ python3 skills/imagegen/scripts/image_gen.py generate --model gpt-image-2 --prom
 
 ## Локальний сайт
 
+Для Python-композицій і платної standalone Images API генерації додатково: `.venv/bin/pip install -r creative/requirements-render.txt`. Цей необов'язковий набір під час передачі не встановлювався; dry-run працює без нього. Скіл та скрипти містять prompts і правила форматів.
+
 ```sh
 npm --prefix site run dev -- --host 127.0.0.1
 ```

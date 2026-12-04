@@ -1,0 +1,8 @@
+{
+  "operation": "read-only Meta Insights, account act_333990228720844, last_90d, ad level",
+  "success": false,
+  "error": "Invalid or expired access token",
+  "reported_expiry": "2026-11-08 16:31:07 PST",
+  "consequence": "Fresh owner authorization required before retrieving performance",
+  "live_mutations": false
+}

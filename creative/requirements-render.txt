@@ -1,0 +1,5 @@
+# Optional Python renderers and standalone Images API; not needed by Sharp demo.
+openai
+pillow
+numpy
+opencv-python-headless
