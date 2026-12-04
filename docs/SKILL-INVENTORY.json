@@ -1,0 +1,47 @@
+[
+  {
+    "name": "imagegen",
+    "source": "/Users/mac/.codex/skills/.system/imagegen",
+    "files": 11
+  },
+  {
+    "name": "sites",
+    "source": "/Users/mac/.codex/plugins/cache/openai-curated-remote/sites/1.1.7/skills/sites",
+    "files": 134
+  },
+  {
+    "name": "graphify",
+    "source": "/Users/mac/.codex/skills/graphify",
+    "files": 10
+  },
+  {
+    "name": "project-memory-bootstrap",
+    "source": "/Users/mac/.codex/skills/project-memory-bootstrap",
+    "files": 3
+  },
+  {
+    "name": "codex-claude-orchestrator",
+    "source": "/Users/mac/.agents/skills/codex-claude-orchestrator",
+    "files": 5
+  },
+  {
+    "name": "compact-plus",
+    "source": "/Users/mac/.codex/plugins/cache/compact-plus/compact-plus/1.3.2/skills/compact-plus",
+    "files": 1
+  },
+  {
+    "name": "copy-critique",
+    "source": "/Users/mac/.codex/skills/copy-critique",
+    "status": "Available relevant copy/reference skill; exact historical invocation not established"
+  },
+  {
+    "name": "quality-frameworks",
+    "source": "/Users/mac/.codex/skills/quality-frameworks",
+    "status": "Available relevant copy/reference skill; exact historical invocation not established"
+  },
+  {
+    "name": "persuasion-frameworks",
+    "source": "/Users/mac/.codex/skills/persuasion-frameworks",
+    "status": "Available relevant copy/reference skill; exact historical invocation not established"
+  }
+]

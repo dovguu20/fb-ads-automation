@@ -1,0 +1,14 @@
+{
+  "name": "europe-agency-creative-generator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node src/render.mjs",
+    "render:v2": "node src/render-v2-five.mjs",
+    "qa": "node src/qa.mjs",
+    "qa:v2": "node src/qa-v2-five.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.4"
+  }
+}

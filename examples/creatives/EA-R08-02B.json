@@ -1,0 +1,18 @@
+{
+  "creative_id": "C05",
+  "direction": "pink-bubble",
+  "asset": "../creative_prototypes/round-08/output/EA-R08-02B.png",
+  "image_hash": "e0be15ccfea5d1445c1cc1527714b822",
+  "campaign_name": "EA_UA_C05_R08",
+  "adset_name": "EA_UA_C05_MANUAL",
+  "ad_name": "EA_C05_9X16",
+  "daily_budget_usd": "3",
+  "country": "UA",
+  "language": "ru",
+  "url": "https://models.voltquay.com/go?geo=UA&utm_source=meta&utm_medium=paid_social&utm_campaign=EA_UA_C05_R08&utm_content=C05&utm_term=pink_bubble",
+  "status": "PAUSED",
+  "sha256": "60ecc367baed9373540010b883f174a2ccdbea3054657743a42430afbf0ef6a4",
+  "provenance": "Round08 approved manifest; publication/spend not independently proven by manifest",
+  "primary_text_status": "Historical exact Ads Manager primary text not preserved for this row; do not invent it",
+  "headline_status": "Historical exact Ads Manager headline not preserved for this row; do not invent it"
+}

@@ -1,0 +1,18 @@
+[Unit]
+Description=Check Europe Agency Meta Marketing API token
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=traffic-models
+Group=traffic-models
+WorkingDirectory=/opt/traffic-models/automation
+EnvironmentFile=/etc/traffic-models/api.env
+EnvironmentFile=/etc/traffic-models/meta.env
+ExecStart=/usr/bin/python3 /opt/traffic-models/automation/meta_token_manager.py check --notify
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/traffic-models/automation/data

@@ -1,0 +1,18 @@
+{
+  "creative_id": "C04",
+  "direction": "pink-geometric",
+  "asset": "../creative_prototypes/round-08/output/EA-R08-02A.png",
+  "image_hash": "5c802d53c57f7abc8d668f3f8c1d1dda",
+  "campaign_name": "EA_UA_C04_R08",
+  "adset_name": "EA_UA_C04_MANUAL",
+  "ad_name": "EA_C04_9X16",
+  "daily_budget_usd": "3",
+  "country": "UA",
+  "language": "ru",
+  "url": "https://models.voltquay.com/go?geo=UA&utm_source=meta&utm_medium=paid_social&utm_campaign=EA_UA_C04_R08&utm_content=C04&utm_term=pink_geometric",
+  "status": "PAUSED",
+  "sha256": "26e52133776f68584fab489bccd1f896b3a1a932e1d391b5930bc6683e0294a6",
+  "provenance": "Round08 approved manifest; publication/spend not independently proven by manifest",
+  "primary_text_status": "Historical exact Ads Manager primary text not preserved for this row; do not invent it",
+  "headline_status": "Historical exact Ads Manager headline not preserved for this row; do not invent it"
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>EA R13</title>
+<style>
+@font-face{font-family:Oswald;src:var(--oswald)}
+@font-face{font-family:Unbounded;src:var(--unbounded)}
+*{box-sizing:border-box}html,body{margin:0;width:941px;height:1672px;overflow:hidden;background:#111;font-family:Oswald,Arial,sans-serif}.stage{position:relative;width:941px;height:1672px;overflow:hidden;background:#fff;color:#111}.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.shade{position:absolute;inset:0}.brand{position:absolute;z-index:3;font:700 24px/1 Unbounded,Arial;padding:13px 18px;letter-spacing:1px}.copy{position:absolute;z-index:3}.eyebrow{font:700 29px/1 Unbounded,Arial;letter-spacing:1px}.title{font:900 105px/.88 Oswald,Arial;text-transform:uppercase;letter-spacing:-3px}.platform{font:900 67px/.95 Oswald,Arial;text-transform:uppercase}.salary{font:900 53px/1 Oswald,Arial;text-transform:uppercase}.salary b{font-size:73px}.usd{display:inline-block;filter:blur(1.6px);opacity:.62}.sub{font:700 29px/1.1 Oswald,Arial;text-transform:uppercase}.cta{font:900 39px/1 Oswald,Arial;text-transform:uppercase;letter-spacing:.5px}.pill{display:inline-block;padding:10px 17px;border-radius:999px}.list{display:grid;gap:11px;margin-top:20px}.item{font:700 27px/1.1 Oswald,Arial;text-transform:uppercase;display:flex;align-items:center;gap:12px}.item:before{content:'✓';display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-weight:900}.note{font:400 17px/1.2 Arial,sans-serif;opacity:.75;margin-top:8px}
+
+/* 01 premium white card */
+.v01 .shade{background:linear-gradient(180deg,transparent 32%,rgba(15,8,12,.08) 48%,rgba(255,255,255,.98) 67%)}.v01 .brand{top:48px;left:48px;background:#8c0038;color:#fff}.v01 .copy{left:48px;right:48px;bottom:48px;text-align:left}.v01 .title{font-size:111px}.v01 .platform{color:#b00048}.v01 .salary{margin-top:26px;border-left:12px solid #b00048;padding-left:22px}.v01 .cta{margin-top:32px;background:#b00048;color:#fff;padding:24px;text-align:center}
+
+/* 02 UGC sticker */
+.v02 .shade{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.15) 48%,#ffedf4 72%)}.v02 .brand{top:48px;right:42px;background:#fff;color:#c10b54;transform:rotate(2deg);box-shadow:0 8px 24px #0002}.v02 .copy{left:42px;right:42px;bottom:48px}.v02 .title{font-size:99px;color:#191319}.v02 .platform{display:inline-block;background:#ff2b79;color:#fff;padding:8px 18px;transform:rotate(-2deg)}.v02 .salary{margin-top:23px}.v02 .salary b{color:#d50055}.v02 .cta{margin-top:24px;color:#d50055;border:4px solid #d50055;padding:19px;text-align:center;border-radius:18px}
+
+/* 03 blue brutalist */
+.v03 .shade{background:linear-gradient(90deg,rgba(0,20,120,.12),transparent 55%),linear-gradient(180deg,transparent 44%,rgba(0,13,62,.96) 73%)}.v03 .brand{top:42px;left:42px;background:#ff233f;color:#fff}.v03 .copy{left:42px;right:42px;bottom:42px;color:#fff}.v03 .title{font-size:117px}.v03 .platform{color:#ff354c}.v03 .salary{margin-top:20px;padding:18px 20px;background:#fff;color:#001d7c}.v03 .salary b{color:#ef1638}.v03 .cta{margin-top:22px;background:#ef1638;padding:20px;text-align:center}
+
+/* 04 collage dark strip */
+.v04 .shade{background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.9) 76%)}.v04 .brand{top:42px;left:42px;background:#111;color:#fff;border:3px solid #fff}.v04 .copy{left:42px;right:42px;bottom:38px;color:#fff}.v04 .title{font-size:96px}.v04 .platform{color:#ff3d86}.v04 .salary{margin-top:18px}.v04 .salary b{color:#ff386f}.v04 .list{grid-template-columns:1fr 1fr}.v04 .item:before{background:#ff386f}.v04 .cta{margin-top:18px;background:#fff;color:#111;padding:18px;text-align:center}
+
+/* 05 minimal */
+.v05 .brand{top:56px;left:56px;color:#7f002f;border:2px solid #7f002f}.v05 .copy{left:56px;right:56px;top:285px}.v05 .title{font-size:126px;max-width:760px}.v05 .platform{color:#8b0037;margin-top:12px}.v05 .salary{margin-top:48px;width:510px}.v05 .salary b{color:#8b0037}.v05 .cta{position:absolute;top:1200px;left:0;background:#8b0037;color:#fff;padding:24px 30px;width:650px}
+
+/* 06 phone glass */
+.v06 .shade{background:linear-gradient(180deg,rgba(44,13,96,.08),rgba(43,10,88,.12) 46%,rgba(31,5,70,.92) 73%)}.v06 .brand{top:44px;left:44px;background:#fff;color:#6c22c5;border-radius:20px}.v06 .copy{left:44px;right:44px;bottom:40px;color:#fff}.v06 .title{font-size:98px}.v06 .platform{color:#56e0ff}.v06 .salary{margin-top:18px;padding:18px;border:2px solid #ffffff66;background:#ffffff18;backdrop-filter:blur(16px);border-radius:22px}.v06 .salary b{color:#72efff}.v06 .cta{margin-top:18px;background:linear-gradient(90deg,#9229e8,#38d7ef);padding:20px;text-align:center;border-radius:20px}
+
+/* 07 backstage editorial */
+.v07 .shade{background:linear-gradient(180deg,transparent 47%,rgba(25,18,12,.92) 75%)}.v07 .brand{top:48px;right:48px;background:#f4e7d5;color:#21170f}.v07 .copy{left:48px;right:48px;bottom:44px;color:#fff}.v07 .title{font-size:99px}.v07 .platform{color:#f1bd79}.v07 .salary{margin-top:20px}.v07 .salary b{color:#ffd39b}.v07 .list{grid-template-columns:1fr 1fr}.v07 .item:before{background:#e6a85f;color:#21170f}.v07 .cta{margin-top:22px;border:3px solid #f1bd79;color:#f1bd79;padding:18px;text-align:center}
+
+/* 08 split giant type */
+.v08 .shade{background:linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.14)),linear-gradient(180deg,transparent 56%,rgba(70,0,25,.95) 79%)}.v08 .brand{top:44px;left:50%;transform:translateX(-50%);background:#fff;color:#8c0038;white-space:nowrap}.v08 .copy{left:42px;right:42px;bottom:40px;color:#fff;text-align:center}.v08 .title{font-size:104px}.v08 .platform{color:#ffafc6}.v08 .salary{margin-top:15px}.v08 .salary b{font-size:82px;color:#ffc0d2}.v08 .cta{margin-top:20px;background:#fff;color:#8c0038;padding:19px}
+
+/* 09 cinematic */
+.v09 .shade{background:linear-gradient(180deg,rgba(0,8,32,.65),transparent 34%,rgba(0,7,28,.91) 77%)}.v09 .brand{top:42px;left:42px;color:#fff;border:2px solid #ff3ba7}.v09 .copy{left:42px;right:42px;bottom:40px;color:#fff}.v09 .title{font-size:102px}.v09 .platform{color:#ff50ba}.v09 .salary{margin-top:18px}.v09 .salary b{color:#59d8ff}.v09 .cta{margin-top:22px;background:#ff2c9b;padding:21px;text-align:center}
+
+/* 10 illustrated checklist */
+.v10 .shade{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,248,241,.95) 61%)}.v10 .brand{top:40px;left:40px;background:#78133c;color:#fff}.v10 .copy{left:40px;right:40px;bottom:34px}.v10 .title{font-size:90px}.v10 .platform{color:#c51a58}.v10 .salary{margin-top:14px}.v10 .salary b{color:#c51a58}.v10 .list{grid-template-columns:1fr 1fr;margin-top:14px}.v10 .item{font-size:24px}.v10 .item:before{background:#ffbf2f;color:#681337}.v10 .cta{margin-top:16px;background:#78133c;color:#fff;padding:18px;text-align:center;border-radius:20px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><img class="bg" id="bg"><div class="shade"></div><div class="brand">EUROPE AGENCY</div><div class="copy" id="copy"></div></div>
+<script>
+const q=new URLSearchParams(location.search);const v=q.get('v')||'01';
+const usd='<span class="usd">$</span>';
+const base=`<div class="title">ИЩЕМ МОДЕЛЕЙ</div><div class="platform">ДЛЯ ОНЛИФАНСА</div>`;
+const pay=`<div class="salary">З/П ОТ <b>3000${usd}</b> ДО <b>10000${usd}</b><div class="sub">В МЕСЯЦ И БОЛЬШЕ</div></div>`;
+const cta=(x='СТАНЬ ЧАСТЬЮ УСПЕШНОЙ КОМАНДЫ!')=>`<div class="cta">${x}</div>`;
+const list=(xs)=>`<div class="list">${xs.map(x=>`<div class="item">${x}</div>`).join('')}</div>`;
+const data={
+ '01':{img:'01-editorial.png',html:base+pay+cta()},
+ '02':{img:'02-ugc.png',html:base+pay+list(['БЕЗ ОПЫТА','БЕЗ ВЛОЖЕНИЙ','БЕЗ ГРАФИКА','ЛИЦО — ПО ЖЕЛАНИЮ'])+cta('ОСТАВЬ ЗАЯВКУ')},
+ '03':{img:'03-blue.png',html:base+pay+cta()},
+ '04':{img:'04-collage.png',html:base+pay+list(['ВЫСОКИЙ ДОХОД','ГИБКИЙ ГРАФИК','ПОДДЕРЖКА 24/7','ПОЛНАЯ АНОНИМНОСТЬ'])+cta()},
+ '05':{img:'05-minimal.png',html:base+pay+cta()},
+ '06':{img:'06-phone.png',html:base+pay+list(['1 ДЕНЬ В МЕСЯЦ','ПОДДЕРЖКА 24/7'])+cta()},
+ '07':{img:'07-backstage.png',html:base+pay+list(['ГИБКИЙ ГРАФИК','ПОДДЕРЖКА 24/7','ПОЛНАЯ АНОНИМНОСТЬ','ПРОДВИЖЕНИЕ'])+cta()},
+ '08':{img:'08-split.png',html:base+pay+cta()},
+ '09':{img:'09-city.png',html:base+pay+`<div class="sub" style="margin-top:18px">РЕКОРД: 27 000${usd}+ ЗА МЕСЯЦ</div><div class="note">Результат зависит от работы и индивидуальных показателей.</div>`+cta()},
+ '10':{img:'10-illustration.png',html:base+pay+list(['ТЕБЕ 18+','ЕСТЬ СМАРТФОН','1 ДЕНЬ В МЕСЯЦ','НЕ БОИШЬСЯ КАМЕРЫ'])+cta()}
+};
+document.body.className='v'+v;document.getElementById('copy').innerHTML=data[v].html;document.getElementById('bg').src=new URL('creative_prototypes/round-13/plates/'+data[v].img,q.get('root')).href;
+document.getElementById('bg').onload=()=>document.title='done';
+</script>
+</body></html>

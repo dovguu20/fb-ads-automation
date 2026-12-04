@@ -1,0 +1,64 @@
+{
+  "status": "local_round_08_plan_not_live_state",
+  "brand": "Europe Agency",
+  "meta": {
+    "ad_account_id": "333990228720844",
+    "page_id": "1306928659165439",
+    "pixel_id": "3987509884878976",
+    "management_engine": "byadsco/meta-ads-mcp@3.5.0"
+  },
+  "naming": {
+    "campaign": "EA_UA_{CREATIVE_ID}_R08",
+    "adset": "EA_UA_{CREATIVE_ID}_MANUAL",
+    "ad": "EA_{CREATIVE_ID}_9X16"
+  },
+  "objective": "OUTCOME_LEADS",
+  "conversion_location": "WEBSITE",
+  "budget": {
+    "currency": "USD",
+    "amount_per_campaign": 3,
+    "campaign_count": 15,
+    "portfolio_total_per_day": 45,
+    "rule": "never_raise_automatically"
+  },
+  "launch_structure": {
+    "funnel_variants": ["f1-b", "f2-b", "f3-b", "f4-b", "f5-b"],
+    "split_route": "https://models.voltquay.com/go",
+    "split_weights": [20, 20, 20, 20, 20],
+    "sticky_assignment_cookie": "ea_funnel_b_v1",
+    "reserve_design_variants": ["f1-a", "f2-a", "f3-a", "f4-a", "f5-a"],
+    "classic_f2_result": "?result=classic",
+    "landing_base": "https://models.voltquay.com/f/",
+    "note": "Round 08 prepares one distinct creative per paused campaign in Ukraine. Every campaign uses the same sticky equal-split route so creative and funnel effects can be compared without creating 75 campaigns. Keep all objects PAUSED; publication and activation have separate owner gates."
+  },
+  "initial_geography": ["UA"],
+  "excluded_geography": ["RU", "BY"],
+  "language": "ru",
+  "tracking": {
+    "browser_event": "Lead",
+    "server_event": "Lead",
+    "event_id_deduplication": true,
+    "utm_source": "meta",
+    "utm_medium": "paid_social",
+    "campaign_manifest": "launch-round-08.csv"
+  },
+  "optimization_target": "qualified_telegram_conversation",
+  "verified_setup": [
+    "public_site_access",
+    "public site access",
+    "pixel ID and recent browser Lead event",
+    "payment method confirmed by owner",
+    "approved Round 08 creative assets",
+    "15-row PAUSED-only Round 08 launch manifest",
+    "60-day Models 2 Marketing API token with required scopes",
+    "live ad account, Page identity and Pixel verification",
+    "browser Pixel and server Conversions API",
+    "Conversions API test Lead accepted by Meta"
+  ],
+  "remaining_gates": [
+    "Ads Manager review of exactly 15 campaigns, 15 ad sets and 15 ads, all OFF",
+    "owner approval before publication",
+    "post-publication Meta readback of creative, URL and PAUSED status",
+    "owner approval of paid activation"
+  ]
+}

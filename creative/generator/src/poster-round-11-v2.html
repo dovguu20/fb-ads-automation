@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>EA R11 v2</title>
+<style>
+  /* Round 11 v2 (22.09.2026): the five posters Meta kept rejecting, rebuilt on Round 08 photo plates
+     (all 15 Round 08 ads passed review) in the light editorial style of the approved R11-09.
+     Rendered by headless Chrome at 941×1672. Query: ?v=02|03|04|05|06&fonts=<file:// dir>&plates=<file:// dir> */
+  :root { --acc: #E8135F; --acc2: #FF4F93; --ink: #141014; --paper: #FFFFFF; }
+  .red { --acc: #E0141C; --acc2: #FF5A4F; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 941px; height: 1672px; overflow: hidden; background: var(--paper); color: var(--ink); font-family: "Oswald", sans-serif; }
+  .stage { position: relative; width: 941px; height: 1672px; overflow: hidden; background: var(--paper); }
+
+  .photo { position: absolute; inset: 0 0 auto 0; height: 930px; overflow: hidden; }
+  .photo img { position: absolute; }
+  .photo::after { content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 66%, rgba(255,255,255,.82) 87%, #fff 99%); }
+
+  .brand { position: absolute; left: 40px; top: 44px; display: flex; align-items: center; gap: 10px; background: var(--acc); color: #fff;
+      font-weight: 700; font-size: 24px; letter-spacing: 2px; padding: 6px 14px 7px; border-radius: 4px; }
+
+  .panel { position: absolute; left: 40px; right: 40px; top: 856px; bottom: 36px; display: flex; flex-direction: column; align-items: center; }
+  h1 { font-family: "DrukB"; font-weight: normal; font-size: 150px; line-height: .86; letter-spacing: 1px; text-transform: uppercase; color: var(--ink); text-align: center; }
+  h2 { font-family: "DrukHI"; font-weight: normal; font-size: 128px; line-height: .9; color: var(--acc); text-align: center; filter: url(#rough);
+      text-shadow: 0 0 14px color-mix(in srgb, var(--acc) 35%, transparent); margin-top: 4px; }
+
+  .pay { margin-top: 26px; border: 4px solid var(--acc); border-radius: 22px; padding: 12px 34px 14px; text-align: center; background: #fff;
+      box-shadow: 0 10px 30px color-mix(in srgb, var(--acc) 22%, transparent); }
+  .pay .l1 { font-family: "DrukB"; font-size: 76px; line-height: 1; letter-spacing: 1px; }
+  .pay .l1 b { font-weight: normal; color: var(--acc); }
+  .pay .l2 { font-family: "DrukB"; font-size: 44px; line-height: 1.05; letter-spacing: 1.5px; }
+  /* dollar sign half-blurred, owner request 22.09.2026 */
+  .usd { display: inline-block; filter: blur(1.8px); opacity: .6; margin-left: 2px; }
+
+  .block { margin-top: 26px; width: 100%; }
+  .note { margin-top: 10px; font-size: 19px; font-weight: 400; opacity: .6; text-align: center; }
+
+  .cta { margin-top: auto; align-self: stretch; margin-left: -40px; margin-right: -40px; height: 86px; background: var(--acc); color: #fff; display: grid; place-items: center;
+      font-family: "DrukB"; font-size: 50px; letter-spacing: 2px; transform: rotate(-1.2deg); filter: url(#roughbar); }
+
+  /* 02 checklist */
+  .check h3 { font-family: "DrukB"; font-weight: normal; font-size: 46px; letter-spacing: 1.5px; text-align: center; margin-bottom: 12px; }
+  .check ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; padding: 0 20px; }
+  .check li { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 29px; text-transform: uppercase; line-height: 1; }
+  .check li:last-child { grid-column: 1 / -1; justify-self: center; }
+  .ic { flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--acc); display: grid; place-items: center; }
+  .ic svg { width: 25px; height: 25px; stroke: #fff; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* 03 tiles */
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tile { display: flex; align-items: center; gap: 14px; border: 2px solid color-mix(in srgb, var(--acc) 45%, #fff); border-radius: 16px; padding: 14px 16px;
+      font-weight: 700; font-size: 30px; text-transform: uppercase; line-height: 1; background: color-mix(in srgb, var(--acc) 6%, #fff); }
+  .tile .ic { width: 50px; height: 50px; } .tile .ic svg { width: 30px; height: 30px; }
+
+  /* 04 record */
+  .record { text-align: center; font-family: "DrukB"; font-size: 40px; letter-spacing: 1.5px; line-height: 1.05; }
+  .record .lbl { display: block; }
+  .record .big { display: inline-block; font-size: 78px; line-height: 1; margin-top: 4px; }
+  .record b { font-weight: normal; color: var(--acc); }
+  .row3 { display: flex; justify-content: center; gap: 0; margin-top: 18px; }
+  .row3 div { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 25px; text-transform: uppercase; line-height: 1.05; padding: 0 18px; }
+  .row3 div + div { border-left: 2px solid color-mix(in srgb, var(--acc) 35%, #fff); }
+
+  /* 05 two columns */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+  .cols .pay { margin-top: 0; padding: 18px 18px; }
+  .cols .pay .l1 { font-size: 50px; display: inline-block; } .cols .pay .l2 { font-size: 36px; }
+  .cols ul { list-style: none; display: flex; flex-direction: column; gap: 15px; }
+  .cols li { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 31px; text-transform: uppercase; line-height: 1; }
+
+  /* 06 five icons */
+  .five { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .five div { display: flex; flex-direction: column; align-items: center; gap: 10px; font-weight: 700; font-size: 22px; text-transform: uppercase; text-align: center; line-height: 1.05; padding: 0 4px; }
+  .five div + div { border-left: 2px solid color-mix(in srgb, var(--acc) 30%, #fff); }
+  .five .ic { width: 58px; height: 58px; border-radius: 50%; } .five .ic svg { width: 32px; height: 32px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045 0.09" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.018 0.32" numOctaves="3" seed="11" result="s"/>
+    <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -7 0 0 0 5.4" result="sa"/>
+    <feComposite in="d" in2="sa" operator="in"/>
+  </filter>
+  <filter id="roughbar" x="-2%" y="-20%" width="104%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03 0.2" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="stage" id="stage">
+  <div class="photo"><img id="photo" alt=""></div>
+  <div class="brand">EUROPE AGENCY</div>
+  <div class="panel" id="panel"></div>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const fonts = q.get('fonts'), plates = q.get('plates');
+const faces = [['DrukB', 'DrukCyr-Bold.ttf'], ['DrukHI', 'DrukCyr-HeavyItalic.ttf'], ['Oswald', 'Oswald-Variable.ttf']];
+
+const I = {  // Lucide-style stroke icons
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  head: '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  cap: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+  coins: '<circle cx="9" cy="9" r="6"/><path d="M18 10.4a6 6 0 1 1-7.7 7.6"/>',
+  user: '<circle cx="12" cy="8" r="4.5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  up: '<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',
+  crown: '<path d="M3 18h18L19.5 8l-4.5 4-3-6-3 6-4.5-4z"/>',
+};
+const ic = (k) => `<span class="ic"><svg viewBox="0 0 24 24">${I[k]}</svg></span>`;
+const usd = '<span class="usd">$</span>';
+const head = `<h1>Ищем моделей</h1><h2>для онлифанса</h2>`;
+const pay = `<div class="pay"><div class="l1">З/П ОТ <b>3000${usd}</b> ДО <b>10000${usd}</b></div><div class="l2">В МЕСЯЦ И БОЛЬШЕ</div></div>`;
+const cta = (t) => `<div class="cta"><span>${t}</span></div>`;
+const TEAM = 'СТАНЬ ЧАСТЬЮ УСПЕШНОЙ КОМАНДЫ!';
+
+// photo: plate file, rendered width, left, top (canvas px) — head kept at y≈190–210, below the Stories header
+const V = {
+  '02': { img: 'round-04/bases/02A.png', w: 1060, x: -150, y: -170, html: head + pay +
+    `<div class="block check"><h3>ТЫ НАМ ПОДХОДИШЬ, ЕСЛИ:</h3><ul>${['ТЕБЕ 18+', 'ЕСТЬ СМАРТФОН', '1 ДЕНЬ В МЕСЯЦ', 'ХОЧЕШЬ ЗАРАБАТЫВАТЬ', 'НЕ БОИШЬСЯ КАМЕРЫ'].map((t) => `<li>${ic('check')}${t}</li>`).join('')}</ul></div>` + cta(TEAM) },
+  '03': { img: 'round-06/bases/02B.png', w: 1122, x: -90, y: -120, html: head + pay +
+    `<div class="block tiles">${[['cap', 'БЕЗ ОПЫТА'], ['coins', 'БЕЗ ВЛОЖЕНИЙ'], ['cal', 'БЕЗ ГРАФИКА'], ['user', 'ЛИЦО — ПО ЖЕЛАНИЮ']].map(([k, t]) => `<div class="tile">${ic(k)}${t}</div>`).join('')}</div>` + cta('ОСТАВЬ ЗАЯВКУ') },
+  '04': { img: 'round-04/bases/02C.png', w: 941, x: 0, y: -90, html: head + pay +
+    `<div class="block"><div class="record"><span class="lbl">РЕКОРД НАШЕЙ МОДЕЛИ</span><span class="big"><b>27 000${usd}</b> ЗА МЕСЯЦ</span></div>
+     <div class="row3"><div>${ic('cal')}ГИБКИЙ<br>ГРАФИК</div><div>${ic('head')}ПОДДЕРЖКА<br>24/7</div><div>${ic('lock')}ПОЛНАЯ<br>АНОНИМНОСТЬ</div></div>
+     <div class="note">Результат зависит от работы и индивидуальных показателей.</div></div>` + cta(TEAM) },
+  '05': { img: 'round-06/bases/02A.png', w: 1403, x: -417, y: 0, html: head +
+    `<div class="block cols">${pay}<ul>${[['crown', 'ВЫСОКИЙ ДОХОД'], ['cal', 'ГИБКИЙ ГРАФИК'], ['head', 'ПОДДЕРЖКА 24/7'], ['lock', 'ПОЛНАЯ АНОНИМНОСТЬ'], ['up', 'ПРОДВИЖЕНИЕ']].map(([k, t]) => `<li>${ic(k)}${t}</li>`).join('')}</ul></div>` + cta(TEAM) },
+  '06': { img: 'round-04/bases/05C.png', w: 941, x: 0, y: -480, red: true, html: head + pay +
+    `<div class="block five">${[['crown', 'ВЫСОКИЙ<br>ДОХОД'], ['cal', 'ГИБКИЙ<br>ГРАФИК'], ['head', 'ПОДДЕРЖКА<br>24/7'], ['lock', 'ПОЛНАЯ<br>АНОНИМНОСТЬ'], ['up', 'ПРОДВИЖЕНИЕ']].map(([k, t]) => `<div>${ic(k)}${t}</div>`).join('')}</div>` + cta(TEAM) },
+};
+
+const v = V[q.get('v')];
+if (v.red) document.body.classList.add('red');
+const img = document.getElementById('photo');
+Object.assign(img.style, { width: v.w + 'px', left: v.x + 'px', top: v.y + 'px' });
+document.getElementById('panel').innerHTML = v.html;
+Promise.all([
+  ...faces.map(([n, f]) => new FontFace(n, `url(${fonts}/${f})`).load().then((ff) => document.fonts.add(ff))),
+  new Promise((ok, bad) => { img.onload = ok; img.onerror = bad; img.src = `${plates}/${v.img}`; }),
+]).then(() => {
+  // shrink any line that is wider than the panel instead of letting it wrap
+  for (const el of document.querySelectorAll('h1, h2, .record .big, .cta span, .cols .pay .l1')) {
+    const max = (el.className === '' ? 941 : el.parentElement.clientWidth) - 16;
+    let s = parseFloat(getComputedStyle(el).fontSize);
+    el.style.whiteSpace = 'nowrap';
+    while (el.scrollWidth > max && s > 20) { s -= 2; el.style.fontSize = s + 'px'; }
+  }
+  const bottom = document.getElementById('panel').lastElementChild.getBoundingClientRect().bottom;
+  document.title = `done ${Math.round(bottom)}`;
+}, (e) => { document.title = 'error ' + e; });
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "creative_id": "C02",
+  "direction": "lime-clean",
+  "asset": "../creative_prototypes/round-08/output/EA-R08-01B.png",
+  "image_hash": "41c9d82f940c2b5bd311f055b911ece9",
+  "campaign_name": "EA_UA_C02_R08",
+  "adset_name": "EA_UA_C02_MANUAL",
+  "ad_name": "EA_C02_9X16",
+  "daily_budget_usd": "3",
+  "country": "UA",
+  "language": "ru",
+  "url": "https://models.voltquay.com/go?geo=UA&utm_source=meta&utm_medium=paid_social&utm_campaign=EA_UA_C02_R08&utm_content=C02&utm_term=lime_clean",
+  "status": "PAUSED",
+  "sha256": "b751f52c7255854bdc3a8b443f716d701e06518844c27c1cf6ac42fd74f2ccd4",
+  "provenance": "Round08 approved manifest; publication/spend not independently proven by manifest",
+  "primary_text_status": "Historical exact Ads Manager primary text not preserved for this row; do not invent it",
+  "headline_status": "Historical exact Ads Manager headline not preserved for this row; do not invent it"
+}

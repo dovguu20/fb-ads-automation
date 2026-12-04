@@ -1,0 +1,82 @@
+[
+  {
+    "id": "R13-01",
+    "name": "R13-01-premium-editorial",
+    "tall": "9x16/R13-01-premium-editorial.png",
+    "feed": "4x5/R13-01-premium-editorial.png",
+    "sha256_tall": "7458ccd74322cbe7f48278b3282ce8c21a88d88830ec1037a546b16ec21dac58",
+    "sha256_feed": "26851fdf791daf2a4f44da52ece61dd9cbeb74e9a6a02467d4d09f6d7ccccf15"
+  },
+  {
+    "id": "R13-02",
+    "name": "R13-02-ugc-no-experience",
+    "tall": "9x16/R13-02-ugc-no-experience.png",
+    "feed": "4x5/R13-02-ugc-no-experience.png",
+    "sha256_tall": "095cf0bc1d2c0f405a00d0ef71eef25c0de90cc27603aaa2d3b937f4ddd73e72",
+    "sha256_feed": "43c4df641378505f82aa8ef941ba9d852a68eeed32d2d0e8fb2008aeea0ed60e"
+  },
+  {
+    "id": "R13-03",
+    "name": "R13-03-blue-brutalist",
+    "tall": "9x16/R13-03-blue-brutalist.png",
+    "feed": "4x5/R13-03-blue-brutalist.png",
+    "sha256_tall": "07e645fb214893bd120ca1b777a63546e308b44d483699a556ef17f6d7a4bf2b",
+    "sha256_feed": "629817547cd1fa3dbbb2faf433a9be949c81fc5a97e0913843deb8074be3f506"
+  },
+  {
+    "id": "R13-04",
+    "name": "R13-04-scrapbook-benefits",
+    "tall": "9x16/R13-04-scrapbook-benefits.png",
+    "feed": "4x5/R13-04-scrapbook-benefits.png",
+    "sha256_tall": "0f7e1fe49918625a5e560bb5d20dd10ce92558ef6cb262a6c942a41422cfec60",
+    "sha256_feed": "c10883a9d85bef0b0f3b83164e992bbcafc258aa3790e771afb7b266696866e6"
+  },
+  {
+    "id": "R13-05",
+    "name": "R13-05-minimal-strong-hook",
+    "tall": "9x16/R13-05-minimal-strong-hook.png",
+    "feed": "4x5/R13-05-minimal-strong-hook.png",
+    "sha256_tall": "502353600cf4bc9672ed822e31bc4a05475bcaf0c904e6498dd47015375e5779",
+    "sha256_feed": "76ef1a034e1f23e9daebf30ab7ffd960ec73978aded4061d5570e751699ed9e6"
+  },
+  {
+    "id": "R13-06",
+    "name": "R13-06-digital-phone",
+    "tall": "9x16/R13-06-digital-phone.png",
+    "feed": "4x5/R13-06-digital-phone.png",
+    "sha256_tall": "5732f466c8e1dfcb323b17262d4f8272a8be192f9ec9f4bf650affbd33ebd891",
+    "sha256_feed": "0646b2f766e1d209f235b28684d9339c6738fca5185093568c0aed573400802f"
+  },
+  {
+    "id": "R13-07",
+    "name": "R13-07-backstage-support",
+    "tall": "9x16/R13-07-backstage-support.png",
+    "feed": "4x5/R13-07-backstage-support.png",
+    "sha256_tall": "cc04a3826bdbb2687b199e215da722df1b86da8c44cacda22e56c5a20c8fb347",
+    "sha256_feed": "236cf5350f9ce00173d9319d3cbc76f0cddd0fb4f06b2a20d227c8667fce533a"
+  },
+  {
+    "id": "R13-08",
+    "name": "R13-08-split-transformation",
+    "tall": "9x16/R13-08-split-transformation.png",
+    "feed": "4x5/R13-08-split-transformation.png",
+    "sha256_tall": "11057975c2bca91eff77fb404f121709dc0aaf9d4b59e42c5025b9300370c529",
+    "sha256_feed": "8e9248122b3dadf8fa4a4a80f9c688d69e4beb27f87b19757fd339684ecf7c52"
+  },
+  {
+    "id": "R13-09",
+    "name": "R13-09-cinematic-record",
+    "tall": "9x16/R13-09-cinematic-record.png",
+    "feed": "4x5/R13-09-cinematic-record.png",
+    "sha256_tall": "2f778463e3075b083dfe9fc3723df271cfaf96d337f226b0c6717b8740ea1027",
+    "sha256_feed": "af0d7ae2a3e0bbc4b95c666135fe2904a0e6dfb30fcdc1de9072a01986e33a0e"
+  },
+  {
+    "id": "R13-10",
+    "name": "R13-10-illustrated-checklist",
+    "tall": "9x16/R13-10-illustrated-checklist.png",
+    "feed": "4x5/R13-10-illustrated-checklist.png",
+    "sha256_tall": "a9145df69d52eebbca9f1962de87dd832ae87a2e13c18dc1a06c6bbb4e8bd37d",
+    "sha256_feed": "f089e3ac8e2161b3de7821ab64373d5c98ab66b796fb4e2edfca6507a0a80f91"
+  }
+]

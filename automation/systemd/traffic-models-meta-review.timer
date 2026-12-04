@@ -1,0 +1,10 @@
+[Unit]
+Description=Review Traffic Models Meta Ads hourly
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

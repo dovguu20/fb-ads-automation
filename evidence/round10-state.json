@@ -1,0 +1,119 @@
+{
+  "R10-01": {
+    "names": {
+      "campaign": "EA_UAPL_R10-01_pink-five-girls",
+      "adset": "EA_UAPL_R10-01_MANUAL",
+      "ad": "EA_R10-01_9X16",
+      "image_tall": "R10-01-pink-five-girls_9x16.png",
+      "image_feed": "R10-01-pink-five-girls_4x5.png"
+    },
+    "image_tall": "001d9a714ab6c2de9f9540419fbfd09f",
+    "image_feed": "8fdbf7f7bb84f15b400dd9a4bb542385",
+    "campaign_id": "120249499706620320",
+    "adset_id": "120249499706710320"
+  },
+  "R10-02": {
+    "names": {
+      "campaign": "EA_UAPL_R10-02_pink-checklist",
+      "adset": "EA_UAPL_R10-02_MANUAL",
+      "ad": "EA_R10-02_9X16",
+      "image_tall": "R10-02-pink-checklist_9x16.png",
+      "image_feed": "R10-02-pink-checklist_4x5.png"
+    },
+    "image_tall": "fbd15a7fe0452d84b8525d70828d2a3f",
+    "image_feed": "daa232af5ca52baf93785f4658b526dc",
+    "campaign_id": "120249499707700320",
+    "adset_id": "120249499707820320"
+  },
+  "R10-03": {
+    "names": {
+      "campaign": "EA_UAPL_R10-03_pink-no-experience",
+      "adset": "EA_UAPL_R10-03_MANUAL",
+      "ad": "EA_R10-03_9X16",
+      "image_tall": "R10-03-pink-no-experience_9x16.png",
+      "image_feed": "R10-03-pink-no-experience_4x5.png"
+    },
+    "image_tall": "40f068708d2da319a3929a701328b5f1",
+    "image_feed": "17d2a4a9e7f1b227718e1543b0b5a516",
+    "campaign_id": "120249499708800320",
+    "adset_id": "120249499708970320"
+  },
+  "R10-04": {
+    "names": {
+      "campaign": "EA_UAPL_R10-04_pink-record",
+      "adset": "EA_UAPL_R10-04_MANUAL",
+      "ad": "EA_R10-04_9X16",
+      "image_tall": "R10-04-pink-record_9x16.png",
+      "image_feed": "R10-04-pink-record_4x5.png"
+    },
+    "image_tall": "d784f57e7da65af86446eefbeaf0d646",
+    "image_feed": "923ee79923bb5ea6adbe696950b85af8",
+    "campaign_id": "120249499710350320",
+    "adset_id": "120249499710490320"
+  },
+  "R10-05": {
+    "names": {
+      "campaign": "EA_UAPL_R10-05_pink-side-panel",
+      "adset": "EA_UAPL_R10-05_MANUAL",
+      "ad": "EA_R10-05_9X16",
+      "image_tall": "R10-05-pink-side-panel_9x16.png",
+      "image_feed": "R10-05-pink-side-panel_4x5.png"
+    },
+    "image_tall": "28746282a46b2c985e450dd5d50161c9",
+    "image_feed": "9ce32eff69ad83bda88f8b2a6cf61286",
+    "campaign_id": "120249499711790320",
+    "adset_id": "120249499712150320"
+  },
+  "R10-06": {
+    "names": {
+      "campaign": "EA_UAPL_R10-06_red-bedroom",
+      "adset": "EA_UAPL_R10-06_MANUAL",
+      "ad": "EA_R10-06_9X16",
+      "image_tall": "R10-06-red-bedroom_9x16.png",
+      "image_feed": "R10-06-red-bedroom_4x5.png"
+    },
+    "image_tall": "1748163256ad542ee7baea3337cdfd7c",
+    "image_feed": "efd38e1adad758074f3d88755203a65d",
+    "campaign_id": "120249499713290320",
+    "adset_id": "120249499713430320"
+  },
+  "R10-07": {
+    "names": {
+      "campaign": "EA_UAPL_R10-07_red-tunnel",
+      "adset": "EA_UAPL_R10-07_MANUAL",
+      "ad": "EA_R10-07_9X16",
+      "image_tall": "R10-07-red-tunnel_9x16.png",
+      "image_feed": "R10-07-red-tunnel_4x5.png"
+    },
+    "image_tall": "06ad8ce7673d105dc88aaea9b2e426be",
+    "image_feed": "b3cea4b4c4f2f098d0300e0122597e90",
+    "campaign_id": "120249499714660320",
+    "adset_id": "120249499714870320"
+  },
+  "R10-08": {
+    "names": {
+      "campaign": "EA_UAPL_R10-08_red-white",
+      "adset": "EA_UAPL_R10-08_MANUAL",
+      "ad": "EA_R10-08_9X16",
+      "image_tall": "R10-08-red-white_9x16.png",
+      "image_feed": "R10-08-red-white_4x5.png"
+    },
+    "image_tall": "fbbbf63255c4656a4b2a3e9bbb11a582",
+    "image_feed": "884da8d83f69a624d604475281d6ccba",
+    "campaign_id": "120249499717350320",
+    "adset_id": "120249499717420320"
+  },
+  "R10-09": {
+    "names": {
+      "campaign": "EA_UAPL_R10-09_editorial-record",
+      "adset": "EA_UAPL_R10-09_MANUAL",
+      "ad": "EA_R10-09_9X16",
+      "image_tall": "R10-09-editorial-record_9x16.png",
+      "image_feed": "R10-09-editorial-record_4x5.png"
+    },
+    "image_tall": "f7341c5283c789439f19b2d6b238dba3",
+    "image_feed": "08c53013f0e97c1428b6bc0c6e32a68b",
+    "campaign_id": "120249499718440320",
+    "adset_id": "120249499718550320"
+  }
+}

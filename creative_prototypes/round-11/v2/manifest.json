@@ -1,0 +1,42 @@
+[
+  {
+    "id": "R11-02",
+    "name": "R11-02-v2-pink-checklist",
+    "tall": "9x16/R11-02-v2-pink-checklist.png",
+    "feed": "4x5/R11-02-v2-pink-checklist.png",
+    "sha256_tall": "1fd615d43608c04c8f7ff53d6040b45e9a5b077c1708b3bf56f44e7b07439ff3",
+    "sha256_feed": "14f23093e5c68870043e50f99acdc11331b4f73c56524b722ee7deb354e0a1c4"
+  },
+  {
+    "id": "R11-03",
+    "name": "R11-03-v2-pink-no-experience",
+    "tall": "9x16/R11-03-v2-pink-no-experience.png",
+    "feed": "4x5/R11-03-v2-pink-no-experience.png",
+    "sha256_tall": "c5a0acafb1cb0b3d803af8f6992b0914cff24bb4fcf14e55d2196d5def017e30",
+    "sha256_feed": "9f02a7fc77f3202660da288ddf65545acde2fa35aa213659f3699e73e6b99d83"
+  },
+  {
+    "id": "R11-04",
+    "name": "R11-04-v2-pink-record",
+    "tall": "9x16/R11-04-v2-pink-record.png",
+    "feed": "4x5/R11-04-v2-pink-record.png",
+    "sha256_tall": "b594104e974b7ab1bd9464f645753130a501ad01cc9439a65e0572162baf2cab",
+    "sha256_feed": "486b936a1fd44df2ab845bb67b8cd54c0384b3832810b22eca962c93ca2ac223"
+  },
+  {
+    "id": "R11-05",
+    "name": "R11-05-v2-pink-side-panel",
+    "tall": "9x16/R11-05-v2-pink-side-panel.png",
+    "feed": "4x5/R11-05-v2-pink-side-panel.png",
+    "sha256_tall": "42c7e5db3fe684ab2c7e08fa4a343bb75246f21c089b01df2ff901c5af7671e6",
+    "sha256_feed": "5385311b799283413cd99d9008938980151bb4af20bbe25b4933324435ab8631"
+  },
+  {
+    "id": "R11-06",
+    "name": "R11-06-v2-red-icons",
+    "tall": "9x16/R11-06-v2-red-icons.png",
+    "feed": "4x5/R11-06-v2-red-icons.png",
+    "sha256_tall": "d2dfa0ff279c2c80ca4ddc57b2f36f47bde3c88a06ae528dd9e70a584d019f39",
+    "sha256_feed": "26f5adaf9de5bc0584679508ec0f5ea90d53fde82340283ce46cac4aed2c830c"
+  }
+]

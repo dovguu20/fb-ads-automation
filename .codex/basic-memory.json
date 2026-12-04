@@ -1,0 +1,14 @@
+{
+  "basicMemory": {
+    "primaryProject": "traffic-models",
+    "secondaryProjects": [],
+    "teamProjects": {},
+    "focus": "Traffic Models funnel, lead delivery, attribution, Meta Ads launch state, and verified operating decisions",
+    "rememberFolder": "codex/remember",
+    "recallTimeframe": "14d",
+    "sessionProfile": "general",
+    "checkpointOnCompact": false,
+    "captureEvents": false,
+    "placementConventions": "Keep overview and source maps in project/, decisions in decisions/, resumable work in tasks/, and short durable facts in codex/remember/. Never store secrets or personal data."
+  }
+}

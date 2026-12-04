@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}canvas{display:block}</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045 0.09" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <!-- dry-brush streaks: long horizontal noise punched out of the letters -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.018 0.32" numOctaves="3" seed="11" result="s"/>
+    <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -7 0 0 0 5.1" result="sa"/>
+    <feComposite in="d" in2="sa" operator="in"/>
+  </filter>
+</svg>
+<canvas id="c"></canvas>
+<script>
+// Round 11: one Cyrillic headline line as a transparent layer. Query: w,h,pad,font,text,color,
+// align(center|left), glow(px), rough(0|1), shadow(0|1), grad(top,bottom colours "a|b").
+const q = new URLSearchParams(location.search);
+const W = +q.get('w'), H = +q.get('h'), P = +q.get('pad');
+const text = q.get('text');
+new FontFace('L', `url(${q.get('font')})`).load().then((f) => { document.fonts.add(f); draw(); });
+function draw() {
+  const c = document.getElementById('c');
+  c.width = W + 2 * P; c.height = H + 2 * P;
+  const x = c.getContext('2d');
+  const measure = (s) => { x.font = `${s}px L`; const m = x.measureText(text);
+    return { m, w: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent }; };
+  x.letterSpacing = q.get('spacing') || '0px';
+  let r = measure(200);
+  const size = Math.floor(Math.min(200 * W / r.w, 200 * H / r.h));
+  r = measure(size);
+  const tx = (q.get('align') === 'left' ? P : P + (W - r.w) / 2) + r.m.actualBoundingBoxLeft;
+  const ty = P + (H - r.h) / 2 + r.m.actualBoundingBoxAscent;
+  const color = q.get('color');
+  let fill = color;
+  if (q.get('grad')) {
+    const [a, b] = q.get('grad').split('|');
+    fill = x.createLinearGradient(0, ty - r.m.actualBoundingBoxAscent, 0, ty + r.m.actualBoundingBoxDescent);
+    fill.addColorStop(0, a); fill.addColorStop(1, b);
+  }
+  if (q.get('rough') === '1') x.filter = 'url(#rough)';
+  if (q.get('shadow') === '1') {
+    x.save(); x.shadowColor = 'rgba(0,0,0,.65)'; x.shadowBlur = 8; x.shadowOffsetX = 3; x.shadowOffsetY = 5;
+    x.fillStyle = fill; x.fillText(text, tx, ty); x.restore();
+  }
+  const glow = +q.get('glow') || 0;
+  if (glow) {
+    x.save(); x.shadowColor = color; x.shadowBlur = glow; x.globalAlpha = .5;
+    x.fillStyle = fill; x.fillText(text, tx, ty); x.restore();
+  }
+  x.fillStyle = fill; x.fillText(text, tx, ty);
+  document.title = `done ${size}`;
+}
+</script>
+</body></html>

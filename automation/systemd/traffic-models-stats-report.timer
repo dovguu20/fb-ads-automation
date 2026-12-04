@@ -1,0 +1,10 @@
+[Unit]
+Description=Send Europe Agency Meta Ads report every morning
+
+[Timer]
+OnCalendar=*-*-* 10:00:00 Europe/Warsaw
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

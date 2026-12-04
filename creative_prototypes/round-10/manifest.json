@@ -1,0 +1,74 @@
+[
+  {
+    "id": "R10-01",
+    "name": "R10-01-pink-five-girls",
+    "tall": "9x16/R10-01-pink-five-girls.png",
+    "feed": "4x5/R10-01-pink-five-girls.png",
+    "sha256_tall": "6d9a8b018e7188dc5493ad26f1ea40871cdc9a5dfb5bc3f7125cf264a37fb432",
+    "sha256_feed": "2a415b0f61390724a451e588b4164868dd94d02ad241b89110afa42c18e9a14e"
+  },
+  {
+    "id": "R10-02",
+    "name": "R10-02-pink-checklist",
+    "tall": "9x16/R10-02-pink-checklist.png",
+    "feed": "4x5/R10-02-pink-checklist.png",
+    "sha256_tall": "f23aa97e3cf1ef89bb180dc5757690eb53d4fa9c029ba4d2d4b7ccc1f54abc7c",
+    "sha256_feed": "dc0582f8e959381a6d8a3b2ffb27d12b8d5ed0371f6d09d5e754f5f14bc8cf8e"
+  },
+  {
+    "id": "R10-03",
+    "name": "R10-03-pink-no-experience",
+    "tall": "9x16/R10-03-pink-no-experience.png",
+    "feed": "4x5/R10-03-pink-no-experience.png",
+    "sha256_tall": "473d02e1f46f79764327e9e7ebdc5cc59dadf58cedb62babbc0411bb6f3d99ca",
+    "sha256_feed": "f0b90dcc17fee4f71ff07583735f168db4f2d8a1925c0feaebb5ec111af5504e"
+  },
+  {
+    "id": "R10-04",
+    "name": "R10-04-pink-record",
+    "tall": "9x16/R10-04-pink-record.png",
+    "feed": "4x5/R10-04-pink-record.png",
+    "sha256_tall": "a75be2be229a9fd84b05489b77b65c9d45670af70ebbc9bb12ba5bfe363a170e",
+    "sha256_feed": "b78187095c90e88443d1034ef79f253d587c89413d6572ff3763f6363e712c14"
+  },
+  {
+    "id": "R10-05",
+    "name": "R10-05-pink-side-panel",
+    "tall": "9x16/R10-05-pink-side-panel.png",
+    "feed": "4x5/R10-05-pink-side-panel.png",
+    "sha256_tall": "418d3db2ac45650e885997e1132b0575d459b76afaa0bff91ac7e52a69635f90",
+    "sha256_feed": "2546fc29d001fb4a646896df2ba0b4f988558d2cb5e10fab8022e8e5bebf2d81"
+  },
+  {
+    "id": "R10-06",
+    "name": "R10-06-red-bedroom",
+    "tall": "9x16/R10-06-red-bedroom.png",
+    "feed": "4x5/R10-06-red-bedroom.png",
+    "sha256_tall": "63a1692bac99ad30cfdb1c264e147a2d8e3df42f0304d448924031cc38d2d4bb",
+    "sha256_feed": "3f392757657737c7cc0932676fe037351b5aa2ff820657d93b14e1aedeeea11c"
+  },
+  {
+    "id": "R10-07",
+    "name": "R10-07-red-tunnel",
+    "tall": "9x16/R10-07-red-tunnel.png",
+    "feed": "4x5/R10-07-red-tunnel.png",
+    "sha256_tall": "09475e05ed9f10d49fcf14ff2c4e69cd2e19d9d82a936f758f827b1dde923403",
+    "sha256_feed": "90437a7a9ba1f6995eee2262fadace91fbc97c66c84dc81c19e5c691195a6552"
+  },
+  {
+    "id": "R10-08",
+    "name": "R10-08-red-white",
+    "tall": "9x16/R10-08-red-white.png",
+    "feed": "4x5/R10-08-red-white.png",
+    "sha256_tall": "cd6e7624c11ef6bfe99da6195e50f955ee336056d6f50e4a628315b63557a1a8",
+    "sha256_feed": "184688823b98f8aade2a7c7b01341a15e3a7d0178ccd9c4f7871e2e82139cdc5"
+  },
+  {
+    "id": "R10-09",
+    "name": "R10-09-editorial-record",
+    "tall": "9x16/R10-09-editorial-record.png",
+    "feed": "4x5/R10-09-editorial-record.png",
+    "sha256_tall": "850490354bfad2ce9642d62d65dbdd7cbce77a1471b8fcbd90aaa8d60cfcbafa",
+    "sha256_feed": "3c6d25ae24e290e7ae6d21df2d94a305eb2085e6e8b947bcf6a600519b39a96b"
+  }
+]

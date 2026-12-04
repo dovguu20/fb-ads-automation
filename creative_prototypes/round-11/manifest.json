@@ -1,0 +1,74 @@
+[
+  {
+    "id": "R11-01",
+    "name": "R11-01-pink-five-girls",
+    "tall": "9x16/R11-01-pink-five-girls.png",
+    "feed": "4x5/R11-01-pink-five-girls.png",
+    "sha256_tall": "a990c91608b49c43489f126db4d76ceee9288b4397d371864430028ecaf99433",
+    "sha256_feed": "1884d04b02f20e306720ed7d22658097ac9df6c1f7980754c51a067dc321a2df"
+  },
+  {
+    "id": "R11-02",
+    "name": "R11-02-pink-checklist",
+    "tall": "9x16/R11-02-pink-checklist.png",
+    "feed": "4x5/R11-02-pink-checklist.png",
+    "sha256_tall": "73ee677a17d61aa3c436250e34753baddef1bb74eebcbb17a9057d1144bc5e1a",
+    "sha256_feed": "02fe812b09a593b2a1845e63d67ddc7a3361eb918f395da7a483f20c88444875"
+  },
+  {
+    "id": "R11-03",
+    "name": "R11-03-pink-no-experience",
+    "tall": "9x16/R11-03-pink-no-experience.png",
+    "feed": "4x5/R11-03-pink-no-experience.png",
+    "sha256_tall": "775d50cce489923aa266809a92ab20ffc53ef61defea84b37f2a2c70d6c5bd1d",
+    "sha256_feed": "c8bf49ebb603fd063f53664d7aacb6f30914b0cf38555493dea6f0ac802941a3"
+  },
+  {
+    "id": "R11-04",
+    "name": "R11-04-pink-record",
+    "tall": "9x16/R11-04-pink-record.png",
+    "feed": "4x5/R11-04-pink-record.png",
+    "sha256_tall": "edb852b82495e13a667a406bf1f262e122f22747b03536766d35dcc003bab997",
+    "sha256_feed": "75bf70e5490289ad05ff179a6711fc778abfd664cd8c79010c75b47f74780365"
+  },
+  {
+    "id": "R11-05",
+    "name": "R11-05-pink-side-panel",
+    "tall": "9x16/R11-05-pink-side-panel.png",
+    "feed": "4x5/R11-05-pink-side-panel.png",
+    "sha256_tall": "9d43d2571047704b533fb55c5df02bf122b44e6917507104eacae82e63701a5d",
+    "sha256_feed": "872fbfebab7e150543cf43765fb051b74722d64c2088e4efe172e9a6e4e7553d"
+  },
+  {
+    "id": "R11-06",
+    "name": "R11-06-red-bedroom",
+    "tall": "9x16/R11-06-red-bedroom.png",
+    "feed": "4x5/R11-06-red-bedroom.png",
+    "sha256_tall": "cd9bd05b06e4922f60561db5ef47c245af87a6ce3f28588e911d74d879a610e8",
+    "sha256_feed": "852b6f85bc35a1c3d1e219c7e5fab2083767893323f7f723249cc30b44e45f02"
+  },
+  {
+    "id": "R11-07",
+    "name": "R11-07-red-tunnel",
+    "tall": "9x16/R11-07-red-tunnel.png",
+    "feed": "4x5/R11-07-red-tunnel.png",
+    "sha256_tall": "e67c6b9b740400baa1990b1003caa01ddb7b8347e9ba7049f9052aa868d623b9",
+    "sha256_feed": "472cd98caf74a82ffa8e01d50e880660ec3336473ad3735ebe8fe85e00ea0cfd"
+  },
+  {
+    "id": "R11-08",
+    "name": "R11-08-red-white",
+    "tall": "9x16/R11-08-red-white.png",
+    "feed": "4x5/R11-08-red-white.png",
+    "sha256_tall": "9e814b5e60f4d0f0ad2d9010ff3d10e4ad5d1b705ca4faca6eccc9ebfd2acb13",
+    "sha256_feed": "cb5414894446e242951a7c707527af91dab0e55df872e0d4f2b97fc01353361a"
+  },
+  {
+    "id": "R11-09",
+    "name": "R11-09-editorial-record",
+    "tall": "9x16/R11-09-editorial-record.png",
+    "feed": "4x5/R11-09-editorial-record.png",
+    "sha256_tall": "877b066e0f1ed2c6762d36187702981a5cba5025a5a74bdce209ec6fe12d3e63",
+    "sha256_feed": "be9bd9cb68e413ac2c2e14a116ecfae562669c8e7aa957d0f6640e8c7ff7b740"
+  }
+]

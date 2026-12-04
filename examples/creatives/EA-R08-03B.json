@@ -1,0 +1,18 @@
+{
+  "creative_id": "C08",
+  "direction": "dark-chrome",
+  "asset": "../creative_prototypes/round-08/output/EA-R08-03B.png",
+  "image_hash": "8a2440ebf14f6dd3e8c95f2a330e4ce9",
+  "campaign_name": "EA_UA_C08_R08",
+  "adset_name": "EA_UA_C08_MANUAL",
+  "ad_name": "EA_C08_9X16",
+  "daily_budget_usd": "3",
+  "country": "UA",
+  "language": "ru",
+  "url": "https://models.voltquay.com/go?geo=UA&utm_source=meta&utm_medium=paid_social&utm_campaign=EA_UA_C08_R08&utm_content=C08&utm_term=dark_chrome",
+  "status": "PAUSED",
+  "sha256": "30ff8a75a3603d582b4d79bdadd17aa859ae72ec74d93e14b3fa03df7bd89dac",
+  "provenance": "Round08 approved manifest; publication/spend not independently proven by manifest",
+  "primary_text_status": "Historical exact Ads Manager primary text not preserved for this row; do not invent it",
+  "headline_status": "Historical exact Ads Manager headline not preserved for this row; do not invent it"
+}

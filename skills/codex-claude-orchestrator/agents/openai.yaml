@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex + Claude Orchestrator"
+  short_description: "Strict staged Codex-to-Claude delivery loop"
+  default_prompt: "Use $codex-claude-orchestrator to execute this project task through independent research, a strict plan, Claude implementation, and Codex verification."

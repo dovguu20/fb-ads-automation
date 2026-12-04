@@ -1,0 +1,32 @@
+[
+  {
+    "id": "EA-V2-01",
+    "concept": "Direct Онлик + team",
+    "funnel": "F3-B",
+    "hook": "Работа на Онлике — с командой, а не в одиночку"
+  },
+  {
+    "id": "EA-V2-02",
+    "concept": "Monthly content plan",
+    "funnel": "F5-B",
+    "hook": "Контент-съёмка раз в месяц"
+  },
+  {
+    "id": "EA-V2-03",
+    "concept": "Smartphone starter kit",
+    "funnel": "F2-B",
+    "hook": "Опыт не нужен. Смартфона достаточно."
+  },
+  {
+    "id": "EA-V2-04",
+    "concept": "Offer-first payout",
+    "funnel": "F4-B",
+    "hook": "От $1 000 до $5 000 в месяц"
+  },
+  {
+    "id": "EA-V2-05",
+    "concept": "Qualification quiz collage",
+    "funnel": "F3-B",
+    "hook": "Тебе подходит работа на Онлике?"
+  }
+]

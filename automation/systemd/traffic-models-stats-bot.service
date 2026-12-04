@@ -1,0 +1,22 @@
+[Unit]
+Description=Europe Agency Telegram statistics control bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=traffic-models
+Group=traffic-models
+WorkingDirectory=/opt/traffic-models/automation
+EnvironmentFile=/etc/traffic-models/meta.env
+ExecStart=/usr/bin/python3 /opt/traffic-models/automation/stats_bot.py serve --days 3
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/traffic-models/automation/data
+
+[Install]
+WantedBy=multi-user.target

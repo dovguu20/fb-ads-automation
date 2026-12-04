@@ -1,0 +1,13 @@
+interface:
+  display_name: "Project Memory Bootstrap"
+  short_description: "Build isolated durable memory for one project"
+  default_prompt: "Use $project-memory-bootstrap to create and verify isolated durable memory for this project."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "basic-memory"
+      description: "Basic Memory MCP server for project-scoped durable Markdown memory"
+
+policy:
+  allow_implicit_invocation: true
