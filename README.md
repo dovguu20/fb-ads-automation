@@ -23,14 +23,14 @@ npm --prefix integrations/byadsco-meta-ads-mcp ci
 npm --prefix site test
 npm --prefix site run lint
 npm --prefix site run build
-.venv/bin/python -m pytest backend/tests automation/tests -q
+PYTHONPATH=backend:automation .venv/bin/python -m pytest backend/tests automation/tests -q
 npm --prefix integrations/byadsco-meta-ads-mcp test -- --run
 npm --prefix integrations/byadsco-meta-ads-mcp run build
 node examples/creatives/render-demo.mjs
 python3 skills/imagegen/scripts/image_gen.py generate --model gpt-image-2 --prompt "Editorial creator workspace, black and pink, no text" --size 1024x1024 --out output/imagegen/demo.png --dry-run
 ```
 
-`render-demo.mjs` створює PNG без ключів. ImageGen dry-run перевіряє команду, але не генерує зображення. Живий API-виклик потребує OPENAI_API_KEY та окремого білінгу: приберіть `--dry-run` після налаштування ключа. Це переносний API-шлях, а не доказ історичної моделі Codex.
+`render-demo.mjs` створює PNG без ключів. Media-dependent Python тести очікують усі15 R08 файлів у вихідних шляхах: перед повним suite відновіть їх за docs/МЕДІА.md. ImageGen dry-run перевіряє команду, але не генерує зображення. Живий API-виклик потребує OPENAI_API_KEY та окремого білінгу: приберіть `--dry-run` після налаштування ключа. Це переносний API-шлях, а не доказ історичної моделі Codex.
 
 ## Локальний сайт
 
