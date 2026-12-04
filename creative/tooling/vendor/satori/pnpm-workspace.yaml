@@ -1,0 +1,17 @@
+minimumReleaseAge: 2880
+
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - turbo
+
+ignoredBuiltDependencies:
+  - core-js
+
+patchedDependencies:
+  harfbuzzjs@0.10.0: patches/harfbuzzjs@0.10.0.patch
+  yoga-layout@3.2.1: patches/yoga-layout@3.2.1.patch
+
+packages:
+  - 'playground'
+  - '.'

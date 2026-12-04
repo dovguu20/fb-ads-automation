@@ -1,0 +1,47 @@
+{
+  "name": "@resvg/resvg-wasm",
+  "version": "2.7.0-alpha.2",
+  "description": "A high-performance SVG renderer and toolkit, powered by Rust based resvg and napi-rs",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/yisibl/resvg-js.git"
+  },
+  "license": "MPL-2.0",
+  "main": "index.js",
+  "module": "index.mjs",
+  "unpkg": "index.min.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./index.mjs",
+      "default": "./index.js"
+    },
+    "./index_bg.wasm": "./index_bg.wasm"
+  },
+  "files": [
+    "index_bg.wasm",
+    "index.js",
+    "index.mjs",
+    "index.min.js",
+    "index.d.ts"
+  ],
+  "keywords": [
+    "resvg",
+    "svg",
+    "node-resvg",
+    "resvg-js",
+    "resvg-node",
+    "rust",
+    "svg2png",
+    "svg2img",
+    "svg to png"
+  ],
+  "engines": {
+    "node": ">= 10"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "sideEffects": false
+}

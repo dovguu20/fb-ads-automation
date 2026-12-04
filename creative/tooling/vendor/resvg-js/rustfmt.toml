@@ -1,0 +1,5 @@
+# Docs: https://rust-lang.github.io/rustfmt/?version=v1.4.38
+edition = "2021"
+wrap_comments = true
+comment_width = 100
+newline_style = "Unix"

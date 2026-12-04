@@ -1,0 +1,68 @@
+[package]
+authors = ["yisibl <percyley@qq.com>"]
+edition = "2024"
+license = "MPL-2.0"
+name = "resvg-js"
+version = "1.0.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+env_logger = "0.11.0"
+log = "0.4"
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+svgtypes = "0.15.0"
+thiserror = "1.0.37"
+png = "=0.17.5"
+pathfinder_geometry = "0.5.1"
+pathfinder_content = { version = "0.5.0", default-features = false }
+pathfinder_simd = { version = "=0.5.5", features = ["pf-no-simd"] }
+futures = "0.3.21"
+woff2 = "0.3.0"
+
+[target.'cfg(not(any(target_os = "linux", target_family = "wasm")))'.dependencies]
+mimalloc = "0.1"
+
+[target.'cfg(all(target_os = "linux", not(target_arch = "arm")))'.dependencies]
+mimalloc = { version = "0.1", features = ["local_dynamic_tls"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+# 暂时锁定 wasm-bindgen 版本，禁用 reference-types，Node.js 16 不支持。后面的 API 有较大变动：https://github.com/wasm-bindgen/wasm-bindgen/pull/3995#issuecomment-2295178639
+wasm-bindgen = "=0.2.92"
+js-sys = "0.3.64"
+resvg = { version = "0.34.0", default-features = false, features = [
+    "raster-images",
+    "text",
+] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+napi = { version = "3", features = ["serde-json", "async"] }
+napi-derive = "3"
+resvg = { version = "0.34.0", default-features = false, features = [
+    "raster-images",
+    "text",
+    "system-fonts",
+] }
+
+[build-dependencies]
+napi-build = "2"
+
+[profile.release]
+lto = true    # Enable Link Time Optimization
+opt-level = 3
+# 需要确保 panic 策略是 unwind 才可以使 catch_unwind 生效，从而才能把 Rust panic 转换成错误返回给上层调用者。
+# unwind 通常是 Rust 构建的默认值，这会略微增加生成的二进制文件大小和一定的开销。
+# https://rust-lang.github.io/rfcs/1513-less-unwinding.html#compiler-defaults
+# https://doc.rust-lang.org/reference/panic.html#standard-behavior
+# 如果 panic = "abort"，panic 将立即 abort，不会展开栈，也不能被 catch_unwind 捕获。
+panic = "unwind"
+# Setting this to 1 may improve the performance of generated code, but may be slower to compile.
+# https://doc.rust-lang.org/rustc/codegen-options/index.html#codegen-units
+codegen-units = 1
+
+[patch.crates-io]
+resvg = { git = "https://github.com/zimond/resvg", rev = "3495d870" }
+woff2 = { git="https://github.com/yisibl/woff2-rs", branch="fix-total-compressed-size" }
